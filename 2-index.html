@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المقايسة — حصر وتكلفة وبيع</title>
+<meta name="theme-color" content="#10224f">
+<meta name="description" content="حاسبة مقاولات مصرية: تقسيم الأدوار، تكلفة المبنى، الأساسات، الخوازيق، الحديد، الخامات، التشطيبات، الجدول الزمني، وسعر البيع والربح.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310224f'/%3E%3Ctext x='32' y='44' font-size='32' font-weight='800' text-anchor='middle' fill='%23f5b800' font-family='Arial'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f5f7fb;--card:#fff;--card2:#fbfcfe;--line:#dde3ee;--line2:#eef1f7;
+ --tx:#0f2149;--mut:#5c6885;--navy:#10224f;--gold:#f5b800;--gold2:#b45309;
+ --green:#15803d;--red:#c0262d;--blue:#1e3a8a;--soft:#fff8e1;
+ --r:14px;--sh:0 1px 2px rgba(16,34,79,.06),0 6px 18px rgba(16,34,79,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:Cairo,Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.55;overflow-x:hidden}
+a{color:var(--blue)}
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:40;background:linear-gradient(100deg,#10224f,#1d3a86 55%,#10224f);color:#fff;border-bottom:3px solid var(--gold);box-shadow:0 2px 12px rgba(16,34,79,.18)}
+.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:9px 14px}
+.logo{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:17px}
+.brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand b{font-size:17px;font-weight:800}
+.brand span{font-size:11.5px;opacity:.78}
+.top .sp{flex:1}
+.tkpi{text-align:left;flex:0 0 auto}
+.tkpi i{display:block;font-size:10.5px;opacity:.75;font-style:normal}
+.tkpi b{font-size:15.5px;font-weight:800;color:var(--gold)}
+/* ---------- chips ---------- */
+.chips{position:sticky;top:57px;z-index:35;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:7px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip b{font-weight:800;opacity:.6;margin-left:4px;font-size:11.5px}
+/* ---------- layout ---------- */
+main{max-width:1180px;margin:auto;padding:12px 12px 90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:11px 12px;box-shadow:var(--sh)}
+.kpi i{display:block;font-style:normal;color:var(--mut);font-size:12px}
+.kpi b{display:block;font-size:19px;font-weight:800;margin-top:3px;letter-spacing:-.2px}
+.kpi small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.kpi.g{border-top-color:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px;margin:11px 0;box-shadow:var(--sh)}
+.card h3{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--navy)}
+.card h3 .tag{margin-right:6px}
+h2.sec{font-size:15px;margin:18px 2px 6px;color:var(--navy);display:flex;align-items:center;gap:8px}
+h2.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+/* ---------- modules ---------- */
+.mod{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin:9px 0;box-shadow:var(--sh);overflow:hidden;scroll-margin-top:104px}
+.mod.open{border-color:#c9d3e8}
+.mh{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 13px;font:inherit;text-align:right;cursor:pointer;color:var(--tx)}
+.mh:hover{background:var(--card2)}
+.mh .n{flex:0 0 auto;width:25px;height:25px;border-radius:8px;background:#eef2fb;color:var(--navy);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.mod.open .mh .n{background:var(--gold);color:var(--navy)}
+.mh .t{flex:1;min-width:0}
+.mh .t b{display:block;font-size:14.5px;font-weight:800}
+.mh .t span{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.mh .cv{flex:0 0 auto;color:var(--mut);font-size:12px;transition:transform .18s}
+.mod.open .mh .cv{transform:rotate(180deg)}
+.mb{display:none;padding:0 13px 13px;border-top:1px solid var(--line2)}
+.mod.open .mb{display:block}
+/* ---------- form ---------- */
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:10px 0}
+.f.w2{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;font-size:14px;color:var(--tx);background:#fff;border:1px solid #c2cbe0;border-radius:9px;padding:8px 9px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold);outline-offset:0}
+input[type=checkbox]{width:auto;transform:scale(1.15);margin:0 2px}
+.chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tx);padding-top:14px}
+button.b{background:var(--gold);color:var(--navy);border:0;border-radius:9px;padding:9px 15px;font:inherit;font-weight:800;cursor:pointer}
+button.s{background:#fff;color:var(--navy);border:1px solid #c2cbe0;border-radius:9px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer;font-weight:600}
+button.d{background:#fff;color:var(--red);border:1px solid #e8b4b4;border-radius:9px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer}
+button.b:active,button.s:active{transform:scale(.985)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+th{background:#f4f6fb;color:var(--navy);font-weight:700;font-size:12.5px}
+tbody tr:hover td{background:#fffcf0}
+tfoot td,tfoot th{font-weight:800;background:#fbfcfe}
+td.n,th.n{text-align:left;font-variant-numeric:tabular-nums}
+td input{min-width:72px;padding:4px 6px;font-size:13px}
+td select{min-width:92px;padding:4px 6px;font-size:13px}
+/* ---------- misc ---------- */
+.note{color:var(--mut);font-size:12.5px;line-height:1.7;margin:6px 0}
+.note b{color:var(--tx)}
+.banner{background:var(--soft);border:1px solid #f0d78a;border-radius:11px;padding:10px 12px;font-size:13px;line-height:1.75;color:#5b4300}
+.banner.red{background:#fdecec;border-color:#f3b9b9;color:#7a1d1d}
+.banner.blue{background:#eef3ff;border-color:#c9d8f7;color:#1c3363}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:700;background:#eef2fb;color:#33436e}
+.tag.ok{background:#dcfce7;color:#166534}
+.tag.warn{background:#fef3c7;color:#92400e}
+.tag.no{background:#fee2e2;color:#b91c1c}
+.pos{color:var(--green);font-weight:700}
+.neg{color:var(--red);font-weight:700}
+.warnc{color:var(--gold2);font-weight:700}
+.rowsplit{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:760px){.rowsplit{grid-template-columns:1fr}}
+ul.tight{margin:6px 0;padding-inline-start:18px;font-size:13px;line-height:1.85}
+ul.tight li{margin:2px 0}
+.mini{font-size:11.5px;color:var(--mut)}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:10px 0}
+/* facade */
+.fac{background:#fafbff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.fac svg{width:100%;height:auto;display:block}
+/* footer */
+.foot{text-align:center;color:var(--mut);font-size:11.5px;padding:18px 10px 6px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:10px;z-index:99;font-size:13.5px;max-width:92vw;box-shadow:0 8px 22px rgba(16,34,79,.3)}
+/* ---------- report / print ---------- */
+#report{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:11px 0}
+#report h2{font-size:17px;margin:0 0 2px;color:var(--navy)}
+#report .rh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
+#report .rh .m{font-size:12px;color:var(--mut);text-align:left}
+#report h4{font-size:13.5px;margin:14px 0 4px;color:var(--navy);border-right:3px solid var(--gold);padding-right:7px}
+#report table{font-size:12.5px}
+#report td,#report th{padding:5px 6px;white-space:normal}
+@media print{
+ .top,.chips,.mod,.noprint,.foot{display:none!important}
+ main{padding:0;max-width:none}
+ #report{border:0;padding:0;margin:0;display:block!important}
+ body{background:#fff;font-size:12px}
+ .printonly{display:block!important}
+ a{color:#000;text-decoration:none}
+}
+.printonly{display:none}
+@media(max-width:600px){
+ body{font-size:14.5px}
+ .top .in{padding:8px 11px}
+ .brand b{font-size:15.5px}.brand span{font-size:10.5px}
+ .tkpi b{font-size:14px}
+ .chips{top:53px;padding:7px 10px}
+ main{padding:8px 9px 80px}
+ .kpi b{font-size:17px}
+ .card{padding:11px}
+ .mh{padding:11px}
+}
+
+/* --- واجهة الشاشات --- */
+.bk{flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0}
+.bk:active{background:rgba(255,255,255,.28)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px}
+.mcard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px;font:inherit;text-align:right;cursor:pointer;box-shadow:var(--sh);color:var(--tx);transition:transform .12s,box-shadow .12s}
+.mcard:active{transform:scale(.985);box-shadow:0 1px 2px rgba(16,34,79,.1)}
+.mcard .ic{font-size:19px;line-height:1.1;margin-bottom:3px}
+.mcard b{font-size:13.8px;font-weight:800}
+.mcard span{font-size:11.5px;color:var(--mut);line-height:1.35}
+.mnav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:1180px;margin:6px auto 0;padding:0 12px 22px}
+.mnav button{flex:0 1 auto}
+@media(max-width:600px){.mgrid{grid-template-columns:repeat(2,1fr)}.mcard{padding:10px}.mcard b{font-size:13px}}
+@media print{
+ body.printing .top,body.printing .mnav,body.printing .bar{display:none!important}
+ body.printing main{padding:0;max-width:none}
+ body.printing #report{border:0;padding:0;margin:0}
+ body.printing .tw{overflow:visible}
+ body.printing table{font-size:10.5px}
+ body.printing{background:#fff}
+ @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript style="display:block;padding:20px;font-family:Tahoma">الحاسبة محتاجة JavaScript شغال في المتصفح.</noscript>
+<script>
+/* ============ المقايسة — حصر وتكلفة وبيع ============ */
+/* الأسعار والمصادر منقولة من صفحة «الحسبة» المعتمدة. باقي المعدلات افتراضات قابلة للتعديل. */
+const APP='المقايسة', VER='1.0', SRC_DATE='8 ديسمبر 2026';
+
+const R_DEF={shLo:3500,shHi:5500,halfLo:2000,halfHi:2000,luxLo:4500,luxHi:6000,supLo:6200,supHi:9000,hyLo:9500,hyHi:14000,
+ insLo:160,insHi:300,liftLo:450000,liftHi:650000,mult:1.10,
+ cementKgM3:350,sandM3:0.40,gravelM3:0.80,concPrice:3599,steelTon:40850,brickPerM2:70,brick1000:3100,
+ plasterMult:3,paintMult:2.75,floorMult:1.5,gypsumMult:0.5,pointsPerM2:0.6,
+ plasterLo:200,plasterHi:420,labLo:35,labHi:50};
+
+const GRADES=[['none','عظم من غير تشطيب','z0','z0'],['half','نصف تشطيب','halfLo','halfHi'],
+ ['lux','تشطيب لوكس','luxLo','luxHi'],['super','سوبر لوكس','supLo','supHi'],['hyper','هايبر لوكس','hyLo','hyHi']];
+R_DEF.z0=0;
+
+const FINMIX=[['المحارة (بؤج وأوتار)',7],['تأسيس وتشطيب الكهرباء',8],['تأسيس السباكة',6],['العزل المائي للحمامات والمطبخ',1.5],
+ ['الأرضيات وتجاليد الحوائط',20],['النقاشة والدهانات',7.5],['الجبس بورد والإضاءة المخفية',6],['الأبواب الداخلية وباب مصفح',14],
+ ['الألوميتال',8.5],['الأطقم الصحية والخلاطات',12.5],['التصميم والإشراف وإدارة المشروع',9]];
+
+const SRC1=[['aqaar24.com (17 مارس 2026)','سعر متر العظم من 3,500 إلى 5,500 جنيه، ونصف التشطيب 5,500–7,500، والتشطيب النهائي 7,500–12,000 جنيه للمتر.','https://aqaar24.com/'],
+ ['varnda.com (2 نوفمبر 2026)','3,500 إلى 5,500 جنيه لمتر العظم، ومعامل 1.10 للقاهرة الكبرى والجيزة. الموقع بيقول إنها مجمّعة من مصادر سوقية ومش تسعيرة رسمية.','https://varnda.com/eg/construction-cost-calculator-egypt'],
+ ['handasa.xyz (أغسطس 2026)','3,200 إلى 4,000 جنيه لمتر العظم في السكن العادي، والعظم عندهم شامل الحفر والقواعد والأعمدة والأسقف والطوب.','https://www.handasa.xyz/2026/03/2026_14.html'],
+ ['elemaneg.com (30 أكتوبر 2026)','5,000 إلى 8,000 جنيه للأعمال الإنشائية بدون تشطيب. أعلى من الباقي فمعروض للمقارنة ومش داخل في النطاق.','https://elemaneg.com/en/blog/house-construction-costs-in-egypt-2026-price-guide-for-every-phase'],
+ ['ektesad.com (27 نوفمبر 2026)','نشرة وزارة الإسكان: خرسانة جهد 250 بـ3,549 جنيه للمتر المكعب قبل الضريبة، زائد 50 جنيه للضخ.','https://ektesad.com/mag/article/reinforced-concrete-price'],
+ ['banker.news (2 ديسمبر 2026)','حديد عز 40,850 جنيه للطن، ومتوسط الحديد الاستثماري 39,154 جنيه.','https://www.banker.news/163992'],
+ ['egy2day.com (6 ديسمبر 2026)','طن الأسمنت للمستهلك حوالي 4,200 جنيه، وتسليم أرض المصنع 3,820 جنيهًا.','https://www.egy2day.com/cement-price-2026-12-06/'],
+ ['borsaegy.com (8 ديسمبر 2026)','طوب طفلي مثقب 24×11×6 بـ3,100 جنيه للألف طوبة، والمقاسات الأصغر أرخص.','https://www.borsaegy.com/asaar/الطوب/']];
+
+const SRC2=[['finishing-company.net (29 سبتمبر 2026)','تشطيب على المفتاح: لوكس 4,500–6,000، سوبر لوكس 6,200–9,000، هايبر لوكس 9,500–14,000 جنيه للمتر.','https://finishing-company.net/'],
+ ['finishing-company.net (مقايسة بند ببند)','شقة 100 متر سوبر لوكس: محارة 300–340 م² (7%)، كهرباء 50–70 نقطة (8%)، سباكة 6%، عزل 1.5%، أرضيات 140–160 م² (20%)، نقاشة 250–300 م² (7.5%)، جبس 40–60 م² (6%)، أبواب 14%، ألوميتال 8.5%، أطقم صحية 12.5%، تصميم وإشراف 9%.','https://finishing-company.net/'],
+ ['egypiana.com (25 سبتمبر 2026)','مسطح المحارة حوالي 2.5 × مساحة الأرضية.','https://egypiana.com/tools/plaster-brick'],
+ ['ektesad.com (21 نوفمبر 2026)','عزل أسطح: أسمنتي مرن 120–230 جنيه للمتر، ممبرين بيتوميني 160–300، ألواح فوم 200–450، فوم رش 350–650.','https://ektesad.com/mag/article/tklfh-azl-sth-almnzl-fy-msr-2026-sar-almtr-wafdl-anwaa-alazl'],
+ ['eidak.com (4 أكتوبر 2026)','نفس نطاقات العزل: ممبرين 160–300 جنيه للمتر، استرشادية مجمّعة من شركات عزل.','https://eidak.com/en/guides/roof-waterproofing-prices-egypt'],
+ ['elevators-egyptlifts.com (17 أكتوبر 2026)','أسانسير 6 أفراد (450 كجم) بين 450,000 و650,000 جنيه، وبتتغير بعدد الوقفات والماكينة.','https://elevators-egyptlifts.com/'],
+ ['almesasports.com (7 نوفمبر 2026)','المصنعية بتزيد 35% إلى 50% فوق تكلفة خامات الخرسانة والحديد، والخلطة 350 كجم أسمنت للمتر المكعب مع 90 كجم حديد للأسقف والكمرات.','https://www.almesasports.com/1266029/']];
+
+/* بنود محتاجة تقرير تربة أو تصميم — مفيش رقم ثابت */
+const NEEDS=[['piles','الخوازيق وخوازيق سند الجار','محتاج تقرير تربة. العدد والقطر والعمق من التقرير.'],
+ ['pt','بلاطات Post-Tension','محتاج تصميم. البند بيتسعّر على الرسومات ومقاول متخصص.'],
+ ['restore','أعمال الترميم','حسب حالة المبنى، بعد المعاينة.'],
+ ['fence','الأسوار واللاندسكيب','حسب الطول والتشطيب.']];
+
+const SYS={solid:['بلاطة صلبة (Solid Slab)',0.30,55],flat:['فلات سلاب',0.27,58],
+ hollow:['هولو بلوك',0.25,52],pt:['Post-Tension','','']};
+
+const BARW={8:0.395,10:0.617,12:0.888,14:1.21,16:1.58,18:2.00,20:2.47,22:2.98,25:3.85};
+
+const EQ_DEF=[['خلاطة خرسانة',1,60,800],['هزاز خرسانة',2,40,200],['بامب خرسانة',1,12,6000],['ونش رفع مواد',1,120,1200],
+ ['مولد كهرباء',1,150,900],['سقالات (م²)',600,1,90],['ماكينة قص وثني حديد',1,60,300],['مدحلة / دكاك',1,10,700]];
+
+const ST_DEF=[['تحضير الموقع والحفر',1,5],['الأساسات والقواعد',2,15],['الهيكل الخرساني',4,38],
+ ['المباني (الطوب)',1.5,9],['المحارة والتأسيسات',2,14],['التشطيبات والتسليم',2.5,19]];
+
+const OZ=[['memb','ممبرين بيتوميني',160,300],['cem','أسمنتي مرن',120,230],['foam','ألواح فوم',200,450],['spray','فوم رش',350,650]];
+
+/* ================== state ================== */
+const KEY='moqaysa.v1';
+function defState(){return{
+ proj:{name:'',client:'',floorArea:200,floors:4,grade:'super',region:true,lifts:'',lift:true,res:5},
+ rates:Object.assign({},R_DEF),
+ extras:{piles:'',pt:'',restore:'',fence:''},
+ land:{price:'',permits:'',design:'',soil:'',utilities:''},
+ sale:{profit:25,market:''},
+ struct:{sys:'solid',cfs:{solid:0.30,flat:0.27,hollow:0.25,pt:0.22},steelKg:55},
+ found:{soil:1.5,pd:0.6,pl:18,fr:2.5,eb:60,bore:900,rt:0},
+ fac:{w:0,h:0,n:0,u:2},
+ exc:{d:1.5,swell:1.25,rep:0.4,rate:0,repOn:false},
+ mix:{cem:0,wc:0.5,slump:12},
+ slab:{lx:3.5,ly:4.5,steelKg:90},
+ walls:{sys:'mix',brk:'قياسي 6×12×25',fw:0,hF:3,open:15,intR:1.5,cer:100},
+ rebar:{m16:40,m12:35,m10:15,m8:10,waste:5,lap:40,lapF:50},
+ roof:{type:'memb',thermal:35},
+ equipOn:false,
+ equip:EQ_DEF.map(e=>({n:e[0],q:e[1],d:e[2],r:e[3]})),
+ stages:ST_DEF.map(s=>({n:s[0],m:s[1],p:s[2]})),
+ floors:[],ui:{open:[0]}
+}}
+let S=defState();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.proj){
+ const d=defState();
+ S=Object.assign(d,j,{proj:Object.assign(d.proj,j.proj||{}),rates:Object.assign(d.rates,j.rates||{}),
+  extras:Object.assign(d.extras,j.extras||{}),land:Object.assign(d.land,j.land||{}),sale:Object.assign(d.sale,j.sale||{}),
+  struct:Object.assign(d.struct,j.struct||{}),rebar:Object.assign(d.rebar,j.rebar||{}),roof:Object.assign(d.roof,j.roof||{}),
+  walls:Object.assign(d.walls,j.walls||{}),ui:Object.assign(d.ui,j.ui||{})});
+ if(!Array.isArray(S.equip)||!S.equip.length)S.equip=d.equip;
+ if(!Array.isArray(S.stages)||!S.stages.length)S.stages=d.stages;
+}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const get=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],S);
+function SET(p,v){
+ const ks=p.split('.'),last=ks.pop();let o=S;for(const k of ks)o=o[k];
+ if(typeof o[last]==='boolean')v=!!v;else if(v!==''&&v!=null&&!isNaN(+v))v=+v;
+ o[last]=v;
+ if(p==='proj.floors')ensureFloors();
+ save();render();
+}
+function ensureFloors(){
+ const n=Math.min(20,Math.max(1,Math.round(+S.proj.floors||1))),a=+S.proj.floorArea||0;
+ const f=Array.isArray(S.floors)?S.floors:[];
+ while(f.length<n)f.push({use:f.length===0?'أرضي':'متكرر',area:a,units:f.length===0?2:2,sale:true});
+ if(f.length>n)f.length=n;
+ f.forEach((x,i)=>{if(i===0&&!x.use)x.use='أرضي';if(i===n-1&&n>1)x.use='سطح';x.area=x.area===undefined||x.area===''?a:x.area});
+ S.floors=f;
+}
+/* ================== helpers ================== */
+const fmt=v=>isFinite(+v)?Math.round(+v).toLocaleString('en-US'):'0';
+const fmt2=v=>isFinite(+v)?(+v).toLocaleString('en-US',{maximumFractionDigits:2}):'0';
+const rd=(v,s)=>Math.round(v/s)*s;
+const mil=v=>{v=+v||0;return Math.abs(v)>=1e6?(Math.round(v/1e5)/10).toLocaleString('en-US')+' مليون':fmt(v)};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n0=v=>{const x=+v;return isFinite(x)?x:0};
+function toast(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.className='toast';document.body.appendChild(d)}
+ d.textContent=t;d.style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(()=>d.style.display='none',2600)}
+const INP=(p,v,extra)=>`<input type="number" inputmode="decimal" value="${esc(v)}" onchange="SET('${p}',this.value)" ${extra||''}>`;
+const SEL=(p,v,opts)=>`<select onchange="SET('${p}',this.value)">${opts.map(o=>{const val=Array.isArray(o)?o[0]:o,lb=Array.isArray(o)?o[1]:o;return `<option value="${esc(val)}" ${String(val)===String(v)?'selected':''}>${esc(lb)}</option>`}).join('')}</select>`;
+/* ================== core calc ================== */
+function equipTotal(){return (S.equip||[]).reduce((s,e)=>s+n0(e.q)*n0(e.d)*n0(e.r),0)}
+function calc(){
+ const p=S.proj,r=S.rates;
+ const area=Math.max(0,n0(p.floorArea));
+ const n=Math.min(20,Math.max(1,Math.round(n0(p.floors)||1)));
+ const built=area*n;
+ const G=GRADES.find(g=>g[0]===p.grade)||GRADES[3];
+ const gLo=n0(r[G[2]]),gHi=n0(r[G[3]]);
+ const mult=p.region?(n0(r.mult)||1.1):1;
+ const shell=[built*n0(r.shLo)*mult,built*n0(r.shHi)*mult];
+ const fin=[built*gLo,built*gHi];
+ const roofA=area;
+ const ins=[roofA*n0(r.insLo),roofA*n0(r.insHi)];
+ const lifts=p.lift===false?0:(n0(p.lifts)||(n>=3?(n>10?2:1):0));
+ const liftC=[lifts*n0(r.liftLo),lifts*n0(r.liftHi)];
+ const ex=NEEDS.reduce((s,k)=>s+n0(S.extras[k[0]]),0);
+ const exSet=NEEDS.filter(k=>n0(S.extras[k[0]])>0).length;
+ const eq=S.equipOn?equipTotal():0;
+ const sub=[shell[0]+fin[0]+ins[0]+liftC[0]+ex+eq,shell[1]+fin[1]+ins[1]+liftC[1]+ex+eq];
+ const res=n0(p.res);
+ const tot=[sub[0]*(1+res/100),sub[1]*(1+res/100)];
+ const mid=(tot[0]+tot[1])/2;
+ const perM=built?mid/built:0;
+ /* structural */
+ const hr=1+Math.max(0,n-10)*0.02;
+ const sys=SYS[S.struct.sys]||SYS.solid;
+ const cf=n0(S.struct.cfs[S.struct.sys])||0;
+ const concVol=built*cf*hr;
+ const steelT=built*n0(S.struct.steelKg)*hr/1000;
+ const concCost=concVol*n0(r.concPrice);
+ const steelCost=steelT*n0(r.steelTon);
+ const matCost=concCost+steelCost;
+ const matPerM=built?matCost/built:0;
+ const labRange=[matPerM*(1+n0(r.labLo)/100),matPerM*(1+n0(r.labHi)/100)];
+ /* quantities */
+ const Q={conc:concVol,cementKg:concVol*n0(r.cementKgM3),sand:concVol*n0(r.sandM3),gravel:concVol*n0(r.gravelM3),
+  steel:steelT,bricks:built*n0(r.brickPerM2),plaster:built*n0(r.plasterMult),paint:built*n0(r.paintMult),
+  floor:built*n0(r.floorMult),gypsum:built*n0(r.gypsumMult),points:built*n0(r.pointsPerM2)};
+ Q.bags=Q.cementKg/50;Q.cementT=Q.cementKg/1000;
+ /* floors & sale */
+ const fl=(S.floors||[]).slice(0,n);
+ const sellable=fl.filter(f=>f.sale!==false&&f.use!=='سطح').reduce((s,f)=>s+n0(f.area),0);
+ const units=fl.filter(f=>f.use!=='سطح').reduce((s,f)=>s+n0(f.units),0);
+ /* land & invest */
+ const L=S.land,land=n0(L.price),other=n0(L.permits)+n0(L.design)+n0(L.soil)+n0(L.utilities);
+ const invest=mid+land+other;
+ const profitPct=n0(S.sale.profit);
+ const rev=invest*(1+profitPct/100);
+ const priceM=sellable?rev/sellable:0, priceU=units?rev/units:0;
+ const market=n0(S.sale.market);
+ const revM=market*sellable, profitM=revM-invest, marginM=revM?profitM/revM*100:0;
+ /* schedule */
+ const st=S.stages||[];
+ const months=st.reduce((s,x)=>s+n0(x.m),0);
+ let cum=0,peak=0;const cash=[];
+ st.forEach(x=>{const cost=mid*n0(x.p)/100,per=n0(x.m)?cost/n0(x.m):0;
+  for(let i=0;i<Math.max(0,Math.round(n0(x.m)));i++){cum+=per;cash.push({n:x.n,m:per,c:cum});if(cum>peak)peak=cum}});
+ /* rebar */
+ const rb=S.rebar;const mix=[[16,n0(rb.m16)],[12,n0(rb.m12)],[10,n0(rb.m10)],[8,n0(rb.m8)]];
+ const totMix=mix.reduce((s,x)=>s+x[1],0)||1;
+ const rebar=mix.map(([d,pc])=>{const kg=steelT*1000*pc/totMix,w=BARW[d],bars=kg/(12*w),
+  laps=bars*n0(rb.lapF)/100,lapLen=n0(rb.lap)*d/1000,lapKg=laps*lapLen*w,all=kg+lapKg;
+  return {d,pc,kg,bars,laps,lapLen,lapKg,all,waste:all*n0(rb.waste)/100,buy:all*(1+n0(rb.waste)/100)}});
+ const rebarTot=rebar.reduce((s,x)=>s+x.buy,0);
+ return {area,n,built,G,mult,shell,fin,roofA,ins,lifts,liftC,ex,exSet,eq,sub,res,tot,mid,perM,
+  hr,sys,cf,concVol,steelT,concCost,steelCost,matCost,matPerM,labRange,Q,fl,sellable,units,land,other,invest,profitPct,rev,priceM,priceU,market,revM,profitM,marginM,
+  months,cash,peak,rebar,rebarTot};
+}
+
+/* ============ محركات: الأساسات، المباني، البلاطات ============ */
+function found(){
+ const E=calc();
+ const built=E.area*E.n;
+ const cf=E.cf*E.hr;
+ const wConc=built*cf*2.5;                 // وزن الخرسانة (طن)
+ const wFin=built*0.35;                    // تشطيبات وحوائط (افتراض)
+ const wLive=built*0.20;                   // حمل حي سكني (افتراض)
+ const W=wConc+wFin+wLive;
+ const soil=n0(S.found.soil)||1.5;         // كجم/سم²
+ const cap=soil*10;                        // طن/م²
+ const need=W/cap;                         // مساحة قواعد مطلوبة
+ const foot=E.area;
+ const ratio=foot?need/foot*100:0;
+ let type,note;
+ if(ratio<=40){type='قواعد منفصلة';note='المساحة المطلوبة أقل من 40% من مسطح الدور، فالقواعد المنفصلة أوفر.'}
+ else if(ratio<=65){type='لبشة مسلحة';note='المساحة المطلوبة بين 40% و65%، فالقواعد بتقرب من بعضها واللبشة أوفر وأأمن.'}
+ else{type='خوازيق + لبشة';note='المساحة المطلوبة أكبر من 65% من مسطح الدور، يعني التربة مش شايلة الوزن ده على قواعد سطحية.'}
+ /* خوازيق */
+ const D=n0(S.found.pd)||0.6, L=n0(S.found.pl)||18, fr=n0(S.found.fr)||2.5, eb=n0(S.found.eb)||60;
+ const capPile=Math.PI*D*L*fr+Math.PI*D*D/4*eb;
+ const pCount=capPile>0?Math.ceil(W*1.15/capPile):0;
+ const pConc=Math.PI*D*D/4*L*pCount;
+ const pSteel=pConc*120/1000;              // طن
+ const pCement=pConc*350/1000;             // طن أسمنت
+ const pBags=pConc*350/50;
+ const pRate=n0(S.found.bore)||900;        // ج/متر طول تنفيذ
+ const pCost=pConc*n0(E.concPrice)+pSteel*n0(S.rates.steelTon)+pCount*L*pRate;
+ /* لبشة */
+ const t=Math.min(100,Math.max(40,40+4*E.n));  // سم
+ const rTh=n0(S.found.rt)||t;
+ const rConc=foot*rTh/100;
+ const rSteel=rConc*110/1000;
+ const rCost=rConc*n0(E.concPrice)+rSteel*n0(S.rates.steelTon);
+ /* قواعد منفصلة */
+ const fCount=Math.max(4,Math.round(E.n*4+4));
+ const fConc=need*0.45;                    // متوسط سمك القاعدة مع الميدة (افتراض)
+ const fSteel=fConc*100/1000;
+ return {E,built,W,wConc,wFin,wLive,soil,cap,need,foot,ratio,type,note,D,L,fr,eb,capPile,pCount,pConc,pSteel,pCement,pBags,pCost,pRate,
+  t,rTh,rConc,rSteel,rCost,fCount,fConc,fSteel};
+}
+/* ---- المباني والطوب ---- */
+const BRK={'قياسي 6×12×25':[110,55],'صغير 5.5×11×22':[134,67],'صغير 5.5×10×20':[146,73]};
+function mason(){
+ const E=calc();
+ const w=n0(S.walls.fw)||Math.sqrt(E.area*1.5);
+ const dep=w?E.area/w:0;
+ const per=2*(w+dep);
+ const hF=n0(S.walls.hF)||3;
+ const open=n0(S.walls.open);
+ const extA=per*hF*E.n*(1-open/100);
+ const intArea=E.built*(n0(S.walls.intR)||1.5);
+ const sys=S.walls.sys||'mix';
+ let fullA=0,halfA=0;
+ if(sys==='mix'){fullA=extA;halfA=intArea}
+ else if(sys==='full'){fullA=extA+intArea}
+ else{fullA=0;halfA=extA+intArea}
+ const bt=BRK[S.walls.brk]||BRK['قياسي 6×12×25'];
+ const fullN=fullA*bt[0], halfN=halfA*bt[1];
+ const total=fullN+halfN;
+ const cerA=extA*n0(S.walls.cer)/100;
+ const cost=total/1000*n0(S.rates.brick1000);
+ const mortCem=total*0.0006;               // مونة: 0.6 كجم أسمنت لكل طوبة (افتراض)
+ return {E,w,dep,per,hF,open,extA,intArea,fullA,halfA,bt,fullN,halfN,total,cerA,cost,sys,mortCem};
+}
+/* ---- البلاطات ---- */
+const SLABS=[['solid','مصمتة اتجاه واحد',25,'h = البحر الأقصر ÷ 25 (مستمرة)',0.14,75],
+ ['hollow','هوردي اتجاه واحد',22,'h = البحر الأقصر ÷ 22 + بلوكات',0.20,70],
+ ['flat','فلات سلاب',30,'h = البحر الأطول ÷ 30',0.16,95]];
+function slab(){
+ const E=calc();
+ const lx=n0(S.slab.lx)||3.5, ly=n0(S.slab.ly)||4.5;
+ const lShort=Math.min(lx,ly), lLong=Math.max(lx,ly);
+ const rows=SLABS.map(s=>{
+  const den=s[2];
+  const h=s[0]==='flat'?Math.ceil(lLong/den*100)/100:Math.ceil(lShort/den*100)/100;
+  const hcm=Math.max(10,Math.round(h*100));
+  const conc=hcm/100;                       // م³/م²
+  const steel=conc*S.slab.steelKg/1000;     // طن/م² (كجم/م³ → طن)
+  return {id:s[0],n:s[1],rule:s[3],hcm,conc,steel,blocks:s[0]==='hollow'?12.5:0};
+ });
+ return {E,lx,ly,lShort,lLong,rows};
+}
+/* ============ XLSX (بدون مكتبات) ============ */
+const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function u8(s){return new TextEncoder().encode(s)}
+function zip(files){
+ const parts=[],cd=[];let off=0;
+ files.forEach(f=>{
+  const nm=u8(f.name),d=f.data,crc=crc32(d);
+  const lh=new Uint8Array(30+nm.length);const v=new DataView(lh.buffer);
+  v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(8,0,true);
+  v.setUint16(10,0,true);v.setUint16(12,0,true);v.setUint32(14,crc,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);
+  v.setUint16(26,nm.length,true);v.setUint16(28,0,true);lh.set(nm,30);
+  parts.push(lh,d);
+  const c=new Uint8Array(46+nm.length);const w=new DataView(c.buffer);
+  w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x0800,true);w.setUint16(10,0,true);
+  w.setUint16(12,0,true);w.setUint16(14,0,true);w.setUint32(16,crc,true);w.setUint32(20,d.length,true);w.setUint32(24,d.length,true);
+  w.setUint16(28,nm.length,true);w.setUint32(42,off,true);c.set(nm,46);
+  cd.push(c);off+=lh.length+d.length;
+ });
+ const cdSize=cd.reduce((s,x)=>s+x.length,0);
+ const end=new Uint8Array(22);const e=new DataView(end.buffer);
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);
+ e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xesc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function sheetXml(rows){
+ const body=rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((c,ci)=>{
+  const ref=String.fromCharCode(65+ci)+(ri+1);
+  if(c==null||c==='')return '';
+  if(typeof c==='number'&&isFinite(c))return `<c r="${ref}"><v>${c}</v></c>`;
+  return `<c r="${ref}" t="inlineStr"><is><t>${xesc(c)}</t></is></c>`;
+ }).join('')+'</row>').join('');
+ const cols=rows[0]?rows[0].length:4;
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" dir="rtl"><sheetPr><outlinePr/></sheetPr><cols><col min="1" max="1" width="8"/><col min="2" max="2" width="34"/><col min="3" max="3" width="16"/><col min="4" max="4" width="12"/><col min="5" max="${Math.max(5,cols)}" width="26"/></cols><sheetData>${body}</sheetData></worksheet>`;
+}
+function xlsx(rows,filename){
+ const files=[
+  {name:'[Content_Types].xml',data:u8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`)},
+  {name:'_rels/.rels',data:u8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`)},
+  {name:'xl/workbook.xml',data:u8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="المقايسة" sheetId="1" r:id="rId1"/></sheets></workbook>`)},
+  {name:'xl/_rels/workbook.xml.rels',data:u8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`)},
+  {name:'xl/worksheets/sheet1.xml',data:u8(sheetXml(rows))}];
+ const b=zip(files);
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
+/* ============ شاشات 1: المشروع، الأرض، التكلفة، الأدوار، الجدول، الواجهة ============ */
+function modProject(){
+ const p=S.proj,E=calc();
+ return `<div class="card"><h3>بيانات المشروع</h3>
+ <div class="f w2">
+  <div><label>اسم المشروع</label><input value="${esc(p.name)}" onchange="SET('proj.name',this.value)" placeholder="مثال: عمارة الجيزة"></div>
+  <div><label>العميل / المالك</label><input value="${esc(p.client)}" onchange="SET('proj.client',this.value)" placeholder="اسم العميل"></div>
+  <div><label>مساحة الدور (م²)</label>${INP('proj.floorArea',p.floorArea)}</div>
+  <div><label>عدد الأدوار (1 إلى 20)</label>${INP('proj.floors',p.floors,'min="1" max="20" step="1"')}</div>
+  <div><label>مستوى التشطيب</label>${SEL('proj.grade',p.grade,GRADES.map(g=>[g[0],g[1]]))}</div>
+  <div><label>عدد المصاعد (فاضي = تلقائي)</label>${INP('proj.lifts',p.lifts)}</div>
+  <div><label>احتياطي % (طوارئ وزيادة أسعار)</label>${INP('proj.res',p.res)}</div>
+  <div class="chk"><input type="checkbox" ${p.region?'checked':''} onchange="SET('proj.region',this.checked)"><span>القاهرة الكبرى أو الجيزة (معامل المنطقة)</span></div>
+  <div class="chk"><input type="checkbox" ${p.lift!==false?'checked':''} onchange="SET('proj.lift',this.checked)"><span>المصاعد داخلة في التكلفة</span></div>
+ </div></div>
+ <div class="grid">
+  <div class="kpi"><i>المساحة المبنية</i><b>${fmt(E.built)} م²</b><small>${E.n} أدوار × ${fmt(E.area)} م²</small></div>
+  <div class="kpi"><i>عدد الوحدات</i><b>${E.units}</b><small>${fmt(E.sellable)} م² للبيع</small></div>
+  <div class="kpi"><i>معامل المنطقة</i><b>${E.mult.toFixed(2)}</b><small>${p.region?'مطبّق على سعر العظم':'غير مطبّق'}</small></div>
+  <div class="kpi"><i>المصاعد</i><b>${E.lifts}</b><small>${mil(E.liftC[0])} إلى ${mil(E.liftC[1])} ج</small></div>
+ </div>
+ <div class="banner blue" style="margin-top:10px">كل شاشة بتقرأ من البيانات دي. غيّر المساحة أو عدد الأدوار هنا، والباقي بيتحدّث لوحده.</div>`;
+}
+function modLand(){
+ const E=calc(),L=S.land;
+ return `<div class="card"><h3>الأرض والمصاريف الأخرى</h3>
+ <div class="f w2">
+  <div><label>سعر الأرض (ج)</label>${INP('land.price',L.price)}</div>
+  <div><label>تصاريح ورسوم</label>${INP('land.permits',L.permits)}</div>
+  <div><label>تصميم وإشراف</label>${INP('land.design',L.design)}</div>
+  <div><label>تقرير تربة واختبارات</label>${INP('land.soil',L.soil)}</div>
+  <div><label>مرافق وعدادات</label>${INP('land.utilities',L.utilities)}</div>
+ </div></div>
+ <div class="card"><h3>الربح وسعر البيع</h3>
+ <div class="f w2">
+  <div><label>نسبة الربح المطلوبة %</label>${INP('sale.profit',S.sale.profit)}</div>
+  <div><label>سعر السوق للمتر (اختياري)</label>${INP('sale.market',S.sale.market)}</div>
+ </div>
+ <div class="tw"><table><tbody>
+  <tr><td>تكلفة المبنى (الوسط)</td><td class="n">${fmt(E.mid)} ج</td></tr>
+  <tr><td>الأرض</td><td class="n">${fmt(E.land)} ج</td></tr>
+  <tr><td>مصاريف أخرى (تصاريح، تصميم، تربة، مرافق)</td><td class="n">${fmt(E.other)} ج</td></tr>
+  <tr><td><b>إجمالي التكلفة</b></td><td class="n"><b>${fmt(E.invest)} ج</b></td></tr>
+  <tr><td>الإيراد المطلوب بربح ${fmt(E.profitPct)}%</td><td class="n"><b>${fmt(E.rev)} ج</b></td></tr>
+  <tr><td>سعر البيع للمتر المربع</td><td class="n pos">${fmt(E.priceM)} ج/م²</td></tr>
+  <tr><td>سعر الوحدة (متوسط ${E.units} وحدة)</td><td class="n pos">${fmt(E.priceU)} ج</td></tr>
+ </tbody></table></div>
+ ${E.market?`<hr class="sep"><div class="tw"><table><thead><tr><th>بسعر السوق</th><th class="n">القيمة</th></tr></thead><tbody>
+  <tr><td>سعر السوق للمتر</td><td class="n">${fmt(E.market)} ج/م²</td></tr>
+  <tr><td>إجمالي الإيراد</td><td class="n">${fmt(E.revM)} ج</td></tr>
+  <tr><td>الربح</td><td class="n ${E.profitM>=0?'pos':'neg'}">${fmt(E.profitM)} ج</td></tr>
+  <tr><td>هامش الربح</td><td class="n ${E.marginM>=0?'pos':'neg'}">${fmt2(E.marginM)}%</td></tr>
+ </tbody></table></div>${E.profitM<0?'<div class="banner red" style="margin-top:8px">بسعر السوق ده المشروع خسران. يا تخفّض التكلفة يا ترفع السعر يا تشوف أرض أرخص.</div>':''}`
+ :'<div class="note">اكتب سعر السوق للمتر لو عايز تعرف الربح الفعلي والهامش.</div>'}
+ <div class="note">سعر البيع محسوب على المساحة القابلة للبيع (${fmt(E.sellable)} م²). لو نص الأرض للبيع والسلالم والمناور مش بتتباع، عدّل الأدوار في شاشة تقسيم الأدوار.</div></div>`;
+}
+function modCost(){
+ const E=calc(),r=S.rates;
+ const row=(l,a,b,note)=>`<tr><td>${l}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(b)}</td><td class="mini">${note||''}</td></tr>`;
+ return `<div class="card"><h3>سعر العظم والتشطيب</h3>
+ <div class="f w2">
+  <div><label>عظم من (ج/م²)</label>${INP('rates.shLo',r.shLo)}</div>
+  <div><label>عظم إلى (ج/م²)</label>${INP('rates.shHi',r.shHi)}</div>
+  <div><label>معامل المنطقة</label>${INP('rates.mult',r.mult)}</div>
+  <div><label>عزل السطح من (ج/م²)</label>${INP('rates.insLo',r.insLo)}</div>
+  <div><label>عزل السطح إلى (ج/م²)</label>${INP('rates.insHi',r.insHi)}</div>
+  <div><label>مصعد من (ج)</label>${INP('rates.liftLo',r.liftLo)}</div>
+  <div><label>مصعد إلى (ج)</label>${INP('rates.liftHi',r.liftHi)}</div>
+ </div></div>
+ <div class="card"><h3>التفصيل</h3><div class="tw"><table>
+ <thead><tr><th>البند</th><th class="n">من</th><th class="n">إلى</th><th>ملاحظة</th></tr></thead><tbody>
+ ${row('العظم (هيكل + حوائط + حفر وأساسات)',E.shell[0],E.shell[1],`${fmt(E.built)} م² × ${fmt(r.shLo)}–${fmt(r.shHi)} × ${E.mult.toFixed(2)}`)}
+ ${row('التشطيب: '+E.G[1],E.fin[0],E.fin[1],`${fmt(E.built)} م² × سعر المستوى`)}
+ ${row('عزل السطح',E.ins[0],E.ins[1],`${fmt(E.roofA)} م² سطح`)}
+ ${row('المصاعد ('+E.lifts+')',E.liftC[0],E.liftC[1],'')}
+ ${E.ex?row('بنود بأرقامك (خوازيق/PT/ترميم/أسوار)',E.ex,E.ex,`${E.exSet} بند`):''}
+ ${E.eq?row('معدات',E.eq,E.eq,'من شاشة المعدات'):''}
+ ${row('الاحتياطي '+fmt(E.res)+'%',E.sub[0]*E.res/100,E.sub[1]*E.res/100,'')}
+ </tbody><tfoot><tr><th>الإجمالي</th><th class="n">${fmt(E.tot[0])}</th><th class="n">${fmt(E.tot[1])}</th><th class="mini">${fmt(E.perM)} ج/م² (وسط)</th></tr></tfoot></table></div>
+ <div class="grid" style="margin-top:10px">
+  <div class="kpi g"><i>الإجمالي (وسط)</i><b>${mil(E.mid)} ج</b><small>من ${mil(E.tot[0])} إلى ${mil(E.tot[1])}</small></div>
+  <div class="kpi"><i>سعر المتر</i><b>${fmt(E.perM)} ج</b><small>على ${fmt(E.built)} م² مبني</small></div>
+  <div class="kpi"><i>خامات الهيكل</i><b>${fmt(E.matPerM)} ج/م²</b><small>خرسانة + حديد بس</small></div>
+  <div class="kpi"><i>الهيكل بمصنعية</i><b>${fmt(E.labRange[0])}–${fmt(E.labRange[1])} ج/م²</b><small>مصنعية ${fmt(r.labLo)}–${fmt(r.labHi)}%</small></div>
+ </div></div>
+ <div class="card"><h3>اللي شامل واللي مش شامل</h3>
+ <div class="note"><b>شامل:</b> حفر وأساسات وهيكل خرساني وطوب، بخامات ومصنعية وشدات (بحسب تعريف المصادر لسعر العظم)، والتشطيب حسب المستوى، وعزل السطح، والمصاعد لو مفعّلة.</div>
+ <div class="note"><b class="warnc">مش شامل:</b> الأرض · التصاريح والرسوم · تقرير التربة والتصميم · خزان المياه والمضخات · المطابخ والأجهزة والتكييفات · فوائد التمويل والتسويق · فرق الأسعار لو التنفيذ اتأخر · الخوازيق وPost-Tension والترميم إلا لو كتبت لهم رقم في شاشة الأساسات.</div>
+ <div class="note">الأسعار دي أسعار سوق معلنة على مواقع، مش عروض مقاولين ولا تسعيرة رسمية. المصادر وتواريخها في شاشة «مصادر الأسعار».</div></div>`;
+}
+function modFloors(){
+ const E=calc();
+ const opts=[['أرضي','أرضي'],['متكرر','متكرر'],['سطح','سطح']];
+ let rows='';
+ E.fl.forEach((f,i)=>{
+  const a=n0(f.area),u=n0(f.units);
+  rows+=`<tr><td>${i+1}</td>
+   <td>${SEL('floors.'+i+'.use',f.use,opts)}</td>
+   <td>${INP('floors.'+i+'.area',f.area,'style="min-width:80px"')}</td>
+   <td>${INP('floors.'+i+'.units',f.units,'style="min-width:64px"')}</td>
+   <td class="n">${u&&a?fmt(a/u):'—'}</td>
+   <td><input type="checkbox" ${f.sale!==false?'checked':''} onchange="SET('floors.${i}.sale',this.checked)"></td></tr>`;
+ });
+ return `<div class="card"><h3>تقسيم الأدوار</h3>
+ <div class="note">كل دور بمساحته وعدد وحداته. الدور الأرضي والتكراري بيدخلوا في البيع، والسطح لأعمال السطح بس.</div>
+ <div class="tw"><table><thead><tr><th>#</th><th>الاستخدام</th><th>مساحة الدور</th><th>وحدات</th><th class="n">مساحة الوحدة</th><th>للبيع</th></tr></thead>
+ <tbody>${rows}</tbody><tfoot><tr><th colspan="2">الإجمالي</th><th>${fmt(E.built)} م²</th><th>${E.units}</th><th class="n">—</th><th>${fmt(E.sellable)} م²</th></tr></tfoot></table></div>
+ <div class="bar"><button class="s" onclick="splitUnits()">وزّع الوحدات على المساحة</button><button class="s" onclick="sameArea()">خلّي كل الأدوار بنفس المساحة</button></div>
+ </div>
+ <div class="grid">
+  <div class="kpi"><i>المبني</i><b>${fmt(E.built)} م²</b><small>${E.n} أدوار</small></div>
+  <div class="kpi g"><i>القابل للبيع</i><b>${fmt(E.sellable)} م²</b><small>${E.units} وحدة</small></div>
+  <div class="kpi"><i>متوسط الوحدة</i><b>${fmt(E.units?E.sellable/E.units:0)} م²</b><small>${fmt(E.area)} م² للدور</small></div>
+  <div class="kpi"><i>إجمالي التكلفة</i><b>${mil(E.invest)} ج</b><small>${fmt(E.sellable?E.invest/E.sellable:0)} ج/م² بيع</small></div>
+ </div>
+ <div class="banner blue" style="margin-top:10px">مساحة الوحدة بتتحسب بقسمة مساحة الدور على عدد الوحدات. لو عندك وحدات مختلفة، عدّل مساحة الدور لكل دور.</div>`;
+}
+function splitUnits(){
+ const E=calc();const per=Math.max(1,Math.round(n0(S.proj.perFloor)||2));
+ E.fl.forEach((f,i)=>{if(f.use!=='سطح')SET('floors.'+i+'.units',per)});
+ toast('الوحدات اتوزّعت');
+}
+function sameArea(){
+ const a=n0(S.proj.floorArea);
+ (S.floors||[]).forEach((f,i)=>SET('floors.'+i+'.area',a));
+ toast('كل الأدوار بنفس المساحة');
+}
+function modSchedule(){
+ const E=calc();
+ let rows='',ch='';
+ (S.stages||[]).forEach((s,i)=>{
+  const cost=E.mid*n0(s.p)/100;
+  rows+=`<tr><td><input value="${esc(s.n)}" onchange="SET('stages.${i}.n',this.value)" style="min-width:150px"></td>
+   <td>${INP('stages.'+i+'.m',s.m,'style="min-width:64px" step="0.5"')}</td>
+   <td>${INP('stages.'+i+'.p',s.p,'style="min-width:64px"')}</td>
+   <td class="n">${fmt(cost)}</td></tr>`;
+ });
+ E.cash.forEach((c,i)=>{ch+=`<tr><td>${i+1}</td><td>${esc(c.n)}</td><td class="n">${fmt(c.m)}</td><td class="n">${fmt(c.c)}</td></tr>`});
+ const pSum=(S.stages||[]).reduce((s,x)=>s+n0(x.p),0);
+ return `<div class="card"><h3>المراحل والمدة</h3>
+ <div class="tw"><table><thead><tr><th>المرحلة</th><th>مدة (شهر)</th><th>% من التكلفة</th><th class="n">التكلفة</th></tr></thead><tbody>${rows}</tbody>
+ <tfoot><tr><th>الإجمالي</th><th>${fmt2(E.months)}</th><th>${fmt(pSum)}%</th><th class="n">${fmt(E.mid)}</th></tr></tfoot></table></div>
+ <div class="bar"><button class="s" onclick="autoDuration()">احسب المدة من عدد الأدوار</button><button class="s" onclick="evenStages()">وزّع النسب بالتساوي</button></div>
+ ${Math.abs(pSum-100)>0.6?`<div class="banner red" style="margin-top:8px">النسب مجموعها ${fmt(pSum)}% مش 100%. عدّلها عشان توزيع الفلوس يطلع صح.</div>`:''}
+ </div>
+ <div class="card"><h3>الفلوس شهر بشهر</h3><div class="tw"><table><thead><tr><th>شهر</th><th>المرحلة</th><th class="n">مصروف الشهر</th><th class="n">التراكمي</th></tr></thead><tbody>${ch}</tbody></table></div>
+ <div class="grid" style="margin-top:8px">
+  <div class="kpi"><i>المدة</i><b>${fmt2(E.months)} شهر</b><small>${S.stages.length} مراحل</small></div>
+  <div class="kpi"><i>مصروف الشهر المتوسط</i><b>${mil(E.months?E.mid/E.months:0)} ج</b><small></small></div>
+  <div class="kpi"><i>أعلى تمويل مطلوب</i><b>${mil(E.peak)} ج</b><small>قبل أول تحصيل</small></div>
+  <div class="kpi g"><i>إجمالي المصروف</i><b>${mil(E.mid)} ج</b><small>على مدى المدة</small></div>
+ </div>
+ <div class="note">المصروف موزّع بالتساوي على شهور كل مرحلة. ده تخطيط للتمويل، مش جدول تحصيل من العملاء.</div></div>`;
+}
+function autoDuration(){
+ const n=Math.max(1,Math.round(n0(S.proj.floors)||1));
+ const st=[['تحضير الموقع والحفر',1,5],['الأساسات والقواعد',Math.max(1,Math.round(n/3)),15],
+  ['الهيكل الخرساني',Math.max(2,Math.round(n/2.2)),38],['المباني (الطوب)',1.5,9],
+  ['المحارة والتأسيسات',2,14],['التشطيبات والتسليم',2.5,19]];
+ S.stages=st.map(x=>({n:x[0],m:x[1],p:x[2]}));save();render();toast('المدة اتحسبت من '+n+' أدوار');
+}
+function evenStages(){
+ const st=S.stages||[],p=Math.round(100/st.length*10)/10;
+ st.forEach((s,i)=>s.p=i===st.length-1?Math.round((100-p*(st.length-1))*10)/10:p);
+ save();render();
+}
+/* ---------------- واجهة المبنى ---------------- */
+function facParams(){
+ const E=calc(),m=mason();
+ const w=n0(S.fac.w)||Math.round(m.w*10)/10;
+ const n=Math.max(1,Math.min(20,Math.round(n0(S.fac.n)||E.n)));
+ const h=n0(S.fac.h)||Math.round(n*3*10)/10;
+ const u=Math.max(1,Math.round(n0(S.fac.u)||2));
+ return {w,n,h,u};
+}
+function facadeSvg(){
+ const {w,n,h,u}=facParams();
+ const W=Math.max(4,w), H=Math.max(3,h);
+ const pad=2.6, svgW=W+pad*2, svgH=H+pad*2;
+ const g0=Math.min(H/n*1.15,4), rest=(H-g0)/Math.max(1,n-1);
+ const x0=pad, y0=pad;
+ let s=`<svg id="facSvg" xmlns="http://www.w3.org/2000/svg" width="${Math.round(svgW*70)}" height="${Math.round(svgH*70)}" viewBox="0 0 ${svgW.toFixed(2)} ${svgH.toFixed(2)}" font-family="Cairo,Tahoma,sans-serif">
+ <rect x="0" y="0" width="${svgW.toFixed(2)}" height="${svgH.toFixed(2)}" fill="#f7f9ff"/>`;
+ /* الأرض */
+ s+=`<rect x="${x0}" y="${(y0+H+0.15).toFixed(2)}" width="${W}" height="0.9" fill="#e7ecf7"/>`;
+ s+=`<line x1="${x0-0.6}" y1="${(y0+H+0.15).toFixed(2)}" x2="${(x0+W+0.6).toFixed(2)}" y2="${(y0+H+0.15).toFixed(2)}" stroke="#0f2149" stroke-width="0.09"/>`;
+ /* جسم المبنى */
+ s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#fff" stroke="#0f2149" stroke-width="0.07"/>`;
+ /* دور أرضي */
+ const gy=y0+H-g0;
+ s+=`<rect x="${x0}" y="${gy.toFixed(2)}" width="${W}" height="${g0.toFixed(2)}" fill="#eef2fb"/>`;
+ s+=`<line x1="${x0}" y1="${gy.toFixed(2)}" x2="${(x0+W).toFixed(2)}" y2="${gy.toFixed(2)}" stroke="#0f2149" stroke-width="0.05"/>`;
+ /* باب */
+ const dw=Math.min(1.4,W*0.16), dh=Math.min(g0*0.66,2.3);
+ s+=`<rect x="${(x0+W/2-dw/2).toFixed(2)}" y="${(y0+H-dh).toFixed(2)}" width="${dw.toFixed(2)}" height="${dh.toFixed(2)}" fill="#10224f" opacity=".85"/>`;
+ s+=`<text x="${(x0+W/2).toFixed(2)}" y="${(y0+H+0.62).toFixed(2)}" font-size="0.42" fill="#33436e" text-anchor="middle">مدخل</text>`;
+ /* نوافذ الأرضي (محلات) */
+ const sw=(W-dw)/2-0.9;
+ if(sw>0.6){[0,1].forEach(k=>{const sx=x0+(k?W/2+dw/2+0.45:x0+0.45);
+  s+=`<rect x="${sx.toFixed(2)}" y="${(gy+g0*0.28).toFixed(2)}" width="${sw.toFixed(2)}" height="${(g0*0.5).toFixed(2)}" fill="#cfe0f7" stroke="#7f95c4" stroke-width="0.04"/>`})}
+ /* الأدوار المتكررة */
+ const uw=W/u;
+ for(let f=0;f<n-1;f++){
+  const fy=y0+(n-1-f-1)*rest;   /* من تحت لفوق */
+  const yy=y0+f*rest;
+  if(f>0)s+=`<line x1="${x0}" y1="${yy.toFixed(2)}" x2="${(x0+W).toFixed(2)}" y2="${yy.toFixed(2)}" stroke="#0f2149" stroke-width="0.04" opacity=".5"/>`;
+  for(let k=0;k<u;k++){
+   const ux=x0+k*uw;
+   const ww=Math.min(1.3,uw*0.42), wh=Math.min(1.5,rest*0.5);
+   s+=`<rect x="${(ux+uw*0.12).toFixed(2)}" y="${(yy+rest*0.18).toFixed(2)}" width="${ww.toFixed(2)}" height="${wh.toFixed(2)}" fill="#cfe0f7" stroke="#7f95c4" stroke-width="0.04"/>`;
+   s+=`<rect x="${(ux+uw*0.62).toFixed(2)}" y="${(yy+rest*0.18).toFixed(2)}" width="${ww.toFixed(2)}" height="${wh.toFixed(2)}" fill="#cfe0f7" stroke="#7f95c4" stroke-width="0.04"/>`;
+   if(f===n-2)s+=`<rect x="${(ux+uw*0.08).toFixed(2)}" y="${(yy+rest*0.78).toFixed(2)}" width="${(uw*0.84).toFixed(2)}" height="0.14" fill="#f5b800" stroke="#b45309" stroke-width="0.03"/>`;
+  }
+ }
+ /* السطح */
+ s+=`<line x1="${(x0-0.15).toFixed(2)}" y1="${(y0-0.35).toFixed(2)}" x2="${(x0+W+0.15).toFixed(2)}" y2="${(y0-0.35).toFixed(2)}" stroke="#0f2149" stroke-width="0.1"/>`;
+ s+=`<text x="${(x0+W/2).toFixed(2)}" y="${(y0-0.55).toFixed(2)}" font-size="0.4" fill="#33436e" text-anchor="middle">سطح</text>`;
+ /* أبعاد */
+ s+=`<line x1="${x0}" y1="${(y0+H+1.5).toFixed(2)}" x2="${(x0+W).toFixed(2)}" y2="${(y0+H+1.5).toFixed(2)}" stroke="#b45309" stroke-width="0.05" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+ s+=`<text x="${(x0+W/2).toFixed(2)}" y="${(y0+H+2.05).toFixed(2)}" font-size="0.46" fill="#b45309" text-anchor="middle">${fmt2(W)} م</text>`;
+ s+=`<line x1="${(x0-0.9).toFixed(2)}" y1="${y0}" x2="${(x0-0.9).toFixed(2)}" y2="${(y0+H).toFixed(2)}" stroke="#b45309" stroke-width="0.05" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+ s+=`<text x="${(x0-1.15).toFixed(2)}" y="${(y0+H/2).toFixed(2)}" font-size="0.46" fill="#b45309" text-anchor="middle" transform="rotate(-90 ${(x0-1.15).toFixed(2)} ${(y0+H/2).toFixed(2)})">${fmt2(H)} م</text>`;
+ s+=`<defs><marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#b45309"/></marker></defs>`;
+ s+='</svg>';
+ return s;
+}
+function planSvg(){
+ const E=calc(),m=mason();
+ const w=Math.max(4,n0(S.fac.w)||m.w), d=Math.max(3,m.dep||w*0.7);
+ const sb=Math.max(1.5,Math.min(3,w*0.14));
+ const plotW=w+sb*2, plotD=d+sb*2;
+ const mgX=1.5, mgT=1.3, mgB=0.9, street=2.3;
+ const svgW=plotW+mgX*2, svgH=mgT+plotD+mgB+street;
+ let s=`<svg id="planSvg" xmlns="http://www.w3.org/2000/svg" width="${Math.round(svgW*70)}" height="${Math.round(svgH*70)}" viewBox="0 0 ${svgW.toFixed(2)} ${svgH.toFixed(2)}" font-family="Cairo,Tahoma,sans-serif"><rect width="${svgW.toFixed(2)}" height="${svgH.toFixed(2)}" fill="#f7f9ff"/>`;
+ s+=`<rect x="0" y="${(svgH-street).toFixed(2)}" width="${svgW.toFixed(2)}" height="${street}" fill="#e8edf7"/>`;
+ s+=`<text x="${(svgW/2).toFixed(2)}" y="${(svgH-street/2+0.18).toFixed(2)}" font-size="0.52" fill="#33436e" text-anchor="middle">الشارع</text>`;
+ s+=`<rect x="${mgX.toFixed(2)}" y="${mgT.toFixed(2)}" width="${plotW.toFixed(2)}" height="${plotD.toFixed(2)}" fill="#fff8e1" stroke="#b45309" stroke-width="0.09" stroke-dasharray="0.45"/>`;
+ s+=`<text x="${(mgX/2+0.1).toFixed(2)}" y="${(mgT+plotD/2).toFixed(2)}" font-size="0.44" fill="#b45309" text-anchor="middle" transform="rotate(-90 ${(mgX/2+0.1).toFixed(2)} ${(mgT+plotD/2).toFixed(2)})">حد الجار</text>`;
+ const bx=mgX+sb, by=mgT+sb;
+ s+=`<rect x="${bx.toFixed(2)}" y="${by.toFixed(2)}" width="${w.toFixed(2)}" height="${d.toFixed(2)}" fill="#eef2fb" stroke="#0f2149" stroke-width="0.11"/>`;
+ s+=`<text x="${(bx+w/2).toFixed(2)}" y="${(by+d/2).toFixed(2)}" font-size="0.52" fill="#0f2149" text-anchor="middle">المبنى ${fmt(E.area)} م²</text>`;
+ s+=`<text x="${(bx+w/2).toFixed(2)}" y="${(by+d/2+0.75).toFixed(2)}" font-size="0.44" fill="#5c6885" text-anchor="middle">${fmt2(w)} × ${fmt2(d)} م</text>`;
+ s+=`<text x="${(bx+w/2).toFixed(2)}" y="${(by-0.3).toFixed(2)}" font-size="0.4" fill="#b45309" text-anchor="middle">ارتداد ${fmt2(sb)} م</text>`;
+ s+=`<text x="${(mgX+plotW/2).toFixed(2)}" y="${(mgT+plotD+0.62).toFixed(2)}" font-size="0.44" fill="#b45309" text-anchor="middle">قطعة الأرض ${fmt2(plotW)} × ${fmt2(plotD)} م</text>`;
+ s+='</svg>';
+ return s;
+}
+function svgToPng(id,cb){
+ const svg=document.getElementById(id);
+ if(!svg){toast('الرسم مش ظاهر');return}
+ const s=new XMLSerializer().serializeToString(svg);
+ const img=new Image();
+ const url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'}));
+ img.onload=()=>{
+  const sc=2,c=document.createElement('canvas');
+  c.width=(img.width||900)*sc;c.height=(img.height||600)*sc;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  c.toBlob(b=>{URL.revokeObjectURL(url);cb(b)},'image/png');
+ };
+ img.onerror=()=>{URL.revokeObjectURL(url);toast('مش قادر أحوّل الرسم لصورة')};
+ img.src=url;
+}
+function dlSvg(id,name){
+ svgToPng(id,b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('اتنزلت الصورة')});
+}
+async function shareSvg(id,name){
+ svgToPng(id,async b=>{
+  try{
+   const f=new File([b],name+'.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});toast('تمت المشاركة')}
+   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';a.click();toast('المشاركة مش مدعومة على المتصفح ده، نزّلنا الصورة بدالها')}
+  }catch(e){toast('المشاركة اتلغت')}
+ });
+}
+function modFacade(){
+ const {w,n,h,u}=facParams(),E=calc();
+ return `<div class="card"><h3>بيانات الواجهة</h3>
+ <div class="f w2">
+  <div><label>عرض الواجهة (م)</label>${INP('fac.w',S.fac.w||Math.round(w*10)/10)}</div>
+  <div><label>الارتفاع بدون السطح (م)</label>${INP('fac.h',S.fac.h||Math.round(h*10)/10)}</div>
+  <div><label>عدد الأدوار</label>${INP('fac.n',S.fac.n||n,'min="1" max="20" step="1"')}</div>
+  <div><label>وحدات في الدور</label>${INP('fac.u',S.fac.u||u,'min="1" max="8" step="1"')}</div>
+ </div></div>
+ <div class="card"><h3>الواجهة</h3><div class="fac">${facadeSvg()}</div>
+ <div class="bar"><button class="b" onclick="dlSvg('facSvg','واجهة-${esc(S.proj.name||'المشروع')}')">تحميل الصورة</button>
+ <button class="s" onclick="shareSvg('facSvg','واجهة-${esc(S.proj.name||'المشروع')}')">مشاركة الصورة</button></div>
+ <div class="note">رسم تخطيطي للعرض، مش رسم تنفيذي. الأبعاد بالمتر، وارتفاع الدور الأرضي ${fmt2(Math.min(h/n*1.15,4))} م والباقي ${fmt2((h-Math.min(h/n*1.15,4))/Math.max(1,n-1))} م.</div></div>
+ <div class="card"><h3>المخطط بجوار الجار</h3><div class="fac">${planSvg()}</div>
+ <div class="bar"><button class="s" onclick="dlSvg('planSvg','مخطط-${esc(S.proj.name||'المشروع')}')">تحميل المخطط</button></div>
+ <div class="note">مساحة الدور ${fmt(E.area)} م² · نسبة البناء على الأرض ${fmt2(E.area?E.area/E.area*100:0)}% للدور الأرضي.</div></div>`;
+}
+
+/* ============ شاشات 2: الخامات، المعدات، الإنشائي، البلاطات، الأبراج، الحديد، الحفر، الأساسات ============ */
+function modMats(){
+ const E=calc(),Q=E.Q,r=S.rates;
+ const row=(n,q,u,ratio,price)=>`<tr><td>${n}</td><td class="n"><b>${q}</b></td><td>${u}</td><td class="mini">${ratio}</td><td class="n">${price||'—'}</td></tr>`;
+ return `<div class="card"><h3>إجمالي الخامات للمبنى</h3>
+ <div class="tw"><table><thead><tr><th>الخامة</th><th class="n">الكمية</th><th>الوحدة</th><th>النسبة اللي جت منها</th><th class="n">سعر الوحدة</th></tr></thead><tbody>
+ ${row('أسمنت',fmt(Q.bags),'شيكارة 50 كجم',`${fmt(r.cementKgM3)} كجم لكل م³ خرسانة × ${fmt(Q.conc)} م³`,'4,200/طن')}
+ ${row('أسمنت',fmt2(Q.cementT),'طن','نفس الحساب','4,200/طن')}
+ ${row('رمل',fmt2(Q.sand),'م³',`${fmt2(r.sandM3)} م³ لكل م³ خرسانة`,'—')}
+ ${row('زلط',fmt2(Q.gravel),'م³',`${fmt2(r.gravelM3)} م³ لكل م³ خرسانة`,'—')}
+ ${row('حديد تسليح',fmt2(Q.steel),'طن',`${fmt(r.steelKg)} كجم لكل م² مبني`,'40,850/طن')}
+ ${row('طوب',fmt(Q.bricks),'طوبة',`${fmt(r.brickPerM2)} طوبة لكل م² مبني`,'3,100/ألف')}
+ ${row('محارة',fmt(Q.plaster),'م²',`${fmt2(r.plasterMult)} × المساحة المبنية`,'—')}
+ ${row('دهانات',fmt(Q.paint),'م²',`${fmt2(r.paintMult)} × المساحة المبنية`,'—')}
+ ${row('أرضيات',fmt(Q.floor),'م²',`${fmt2(r.floorMult)} × المساحة المبنية`,'—')}
+ ${row('جبسوم بورد',fmt(Q.gypsum),'م²',`${fmt2(r.gypsumMult)} × المساحة المبنية`,'—')}
+ ${row('نقط كهرباء',fmt(Q.points),'نقطة',`${fmt2(r.pointsPerM2)} نقطة لكل م² مبني`,'—')}
+ ${row('أطقم صحية',fmt(E.units*2),'طقم',`2 طقم لكل وحدة × ${E.units} وحدة`,'—')}
+ ${row('نقط سباكة',fmt(E.units*6),'نقطة',`6 نقط لكل وحدة`,'—')}
+ </tbody></table></div>
+ <div class="note">المعدلات (${fmt(r.cementKgM3)} كجم أسمنت و${fmt2(r.sandM3)} م³ رمل و${fmt2(r.gravelM3)} م³ زلط لكل م³ خرسانة) من خلطة تنفيذية منشورة. مسطحات المحارة والدهانات والأرضيات والجبس ونقط الكهرباء من مقايسة منشورة لشقة 100 متر. معدل الطوب لكل م² افتراض مني، وعدّله لو معاك حصر.</div>
+ <div class="bar"><button class="s" onclick="go('#/m/sources')">المصادر وتواريخها</button><button class="s" onclick="go('#/m/report')">التقرير</button></div></div>
+ <div class="card"><h3>تعديل معدلات الخامات</h3><div class="f">
+  <div><label>أسمنت (كجم/م³ خرسانة)</label>${INP('rates.cementKgM3',r.cementKgM3)}</div>
+  <div><label>رمل (م³/م³ خرسانة)</label>${INP('rates.sandM3',r.sandM3)}</div>
+  <div><label>زلط (م³/م³ خرسانة)</label>${INP('rates.gravelM3',r.gravelM3)}</div>
+  <div><label>طوب (طوبة/م² مبني)</label>${INP('rates.brickPerM2',r.brickPerM2)}</div>
+  <div><label>محارة (× المساحة)</label>${INP('rates.plasterMult',r.plasterMult)}</div>
+  <div><label>دهانات (× المساحة)</label>${INP('rates.paintMult',r.paintMult)}</div>
+  <div><label>أرضيات (× المساحة)</label>${INP('rates.floorMult',r.floorMult)}</div>
+  <div><label>جبسوم (× المساحة)</label>${INP('rates.gypsumMult',r.gypsumMult)}</div>
+  <div><label>نقط كهرباء (لكل م²)</label>${INP('rates.pointsPerM2',r.pointsPerM2)}</div>
+ </div></div>`;
+}
+function modEquip(){
+ let rows='';
+ (S.equip||[]).forEach((e,i)=>{
+  const t=n0(e.q)*n0(e.d)*n0(e.r);
+  rows+=`<tr><td><input value="${esc(e.n)}" onchange="SET('equip.${i}.n',this.value)" style="min-width:150px"></td>
+   <td>${INP('equip.'+i+'.q',e.q,'style="min-width:56px"')}</td>
+   <td>${INP('equip.'+i+'.d',e.d,'style="min-width:56px"')}</td>
+   <td>${INP('equip.'+i+'.r',e.r,'style="min-width:70px"')}</td>
+   <td class="n">${fmt(t)}</td>
+   <td><button class="d" onclick="delEq(${i})">حذف</button></td></tr>`;
+ });
+ return `<div class="card"><h3>المعدات وتكلفتها</h3>
+ <div class="tw"><table><thead><tr><th>المعدة</th><th>عدد</th><th>أيام/وحدات</th><th>سعر الوحدة</th><th class="n">الإجمالي</th><th></th></tr></thead><tbody>${rows}</tbody>
+ <tfoot><tr><th colspan="4">الإجمالي</th><th class="n">${fmt(equipTotal())}</th><th></th></tr></tfoot></table></div>
+ <div class="bar"><button class="s" onclick="addEq()">ضيف معدة</button><button class="s" onclick="go('#/m/duration')">مدة التنفيذ</button></div>
+ <div class="chk" style="margin-top:8px"><input type="checkbox" ${S.equipOn?'checked':''} onchange="SET('equipOn',this.checked)"><span>المعدات داخلة في تكلفة المبنى</span></div>
+ <div class="banner" style="margin-top:9px">أسعار المعدات دي افتراض مني مش من مصدر منشور، وعدّلها بأسعار السوق عندك. ولو بتتعاقد مع مقاول بمقطوعة، المعدات غالبًا داخلة في سعر العظم: صفّر الكميات هنا عشان متتحسبش مرتين.</div>
+ <div class="note">الإجمالي (${mil(equipTotal())} ج) ${S.equipOn?'داخل في تكلفة المبنى':'مش داخل في تكلفة المبنى دلوقتي — علّم على الخانة فوق لو بتنفذ بنفسك'}.</div></div>`;
+}
+function addEq(){S.equip.push({n:'معدة جديدة',q:1,d:30,r:500});save();render()}
+function delEq(i){S.equip.splice(i,1);save();render()}
+function modStruct(){
+ const E=calc(),st=S.struct;
+ const els=[['أعمدة',0.12],['كمرات',0.18],['بلاطات',0.45],['أساسات وميدات',0.18],['سلالم',0.07]];
+ let er='';
+ els.forEach(x=>{er+=`<tr><td>${x[0]}</td><td class="n">${fmt(E.concVol*x[1])} م³</td><td class="n">${fmt2(E.steelT*x[1])} طن</td></tr>`});
+ return `<div class="card"><h3>نظام البلاطات المستخدم</h3>
+ <div class="f w2">
+  <div><label>النظام</label>${SEL('struct.sys',st.sys,Object.keys(SYS).map(k=>[k,SYS[k][0]]))}</div>
+  <div><label>خرسانة (م³ لكل م² مبني)</label>${INP('struct.cfs.'+st.sys,st.cfs[st.sys])}</div>
+  <div><label>حديد (كجم لكل م² مبني)</label>${INP('struct.steelKg',st.steelKg)}</div>
+ </div>
+ ${st.sys==='pt'?'<div class="banner red">Post-Tension بيتسعّر على الرسومات ومقاول متخصص. الأرقام هنا تقديرية للوزن بس، والسعر النهائي لازم عرض من مقاول PT.</div>':''}</div>
+ <div class="grid">
+  <div class="kpi"><i>حجم الخرسانة</i><b>${fmt(E.concVol)} م³</b><small>${fmt2(E.cf)} م³/م² × ${fmt(E.built)} م²${E.hr>1?' × '+E.hr.toFixed(2):''}</small></div>
+  <div class="kpi"><i>حديد التسليح</i><b>${fmt2(E.steelT)} طن</b><small>${fmt(st.steelKg)} كجم/م²</small></div>
+  <div class="kpi"><i>خامات الخرسانة</i><b>${mil(E.concCost)} ج</b><small>${fmt(E.concVol)} م³ × 3,599 ج</small></div>
+  <div class="kpi"><i>خامات الحديد</i><b>${mil(E.steelCost)} ج</b><small>${fmt2(E.steelT)} طن × 40,850 ج</small></div>
+ </div>
+ <div class="card" style="background:#fbfcfe"><h3>توزيع الخرسانة والحديد على العناصر</h3>
+ <div class="tw"><table><thead><tr><th>العنصر</th><th class="n">خرسانة</th><th class="n">حديد</th></tr></thead><tbody>${er}</tbody>
+ <tfoot><tr><th>الإجمالي</th><th class="n">${fmt(E.concVol)} م³</th><th class="n">${fmt2(E.steelT)} طن</th></tr></tfoot></table></div>
+ <div class="note">نسب التوزيع دي افتراض هندسي للعرض (${els.map(x=>x[0]+' '+Math.round(x[1]*100)+'%').join(' · ')})، والتصميم النهائي بيحددها.</div></div>
+ <div class="card" style="background:#fbfcfe"><h3>من الخامات لسعر العظم</h3>
+ <div class="tw"><table><tbody>
+  <tr><td>خامات الخرسانة والحديد</td><td class="n">${fmt(E.matCost)} ج</td></tr>
+  <tr><td>للمتر المبني</td><td class="n">${fmt(E.matPerM)} ج/م²</td></tr>
+  <tr><td>+ مصنعية ${fmt(S.rates.labLo)}% إلى ${fmt(S.rates.labHi)}%</td><td class="n">${fmt(E.labRange[0])} – ${fmt(E.labRange[1])} ج/م²</td></tr>
+  <tr><td>سعر العظم في السوق (المستخدم)</td><td class="n"><b>${fmt(S.rates.shLo)} – ${fmt(S.rates.shHi)} ج/م²</b></td></tr>
+ </tbody></table></div>
+ <div class="note">المصنعية بتزيد ${fmt(S.rates.labLo)}%–${fmt(S.rates.labHi)}% فوق خامات الخرسانة والحديد (مصدر منشور). سعر السوق في شاشة التكلفة هو اللي بيدخل الحساب النهائي.</div></div>`;
+}
+function modSlabs(){
+ const L=slab(),E=L.E;
+ let cmp='';
+ L.rows.forEach(r=>{cmp+=`<tr><td>${r.n}</td><td class="mini">${r.rule}</td><td class="n">${r.hcm} سم</td><td class="n">${fmt2(r.conc)} م³/م²</td><td class="n">${fmt2(r.steel*1000)} كجم/م²</td></tr>`});
+ const sel=S.slab.sys||'solid';
+ const R=L.rows.find(x=>x.id===sel)||L.rows[0];
+ const area=n0(S.slab.area)||E.area;
+ return `<div class="card"><h3>مقارنة أنظمة البلاطات</h3>
+ <div class="tw"><table><thead><tr><th>النظام</th><th>القاعدة</th><th class="n">السمك</th><th class="n">خرسانة</th><th class="n">حديد</th></tr></thead><tbody>${cmp}</tbody></table></div>
+ <div class="note">السمك محسوب على البحر الأقصر ${fmt2(L.lShort)} م (والأطول ${fmt2(L.lLong)} م للفلات سلاب). القواعد دي قواعد استرشادية للعرض، والتصميم الإنشائي هو اللي يعتمد.</div></div>
+ <div class="card"><h3>احسب بلاطة</h3>
+ <div class="f w2">
+  <div><label>البحر الأقصر (م)</label>${INP('slab.lx',S.slab.lx)}</div>
+  <div><label>البحر الأطول (م)</label>${INP('slab.ly',S.slab.ly)}</div>
+  <div><label>النظام</label>${SEL('slab.sys',sel,L.rows.map(r=>[r.id,r.n]))}</div>
+  <div><label>مساحة البلاطة (م²)</label>${INP('slab.area',S.slab.area)}</div>
+  <div><label>حديد (كجم/م³)</label>${INP('slab.steelKg',S.slab.steelKg)}</div>
+ </div>
+ <div class="grid">
+  <div class="kpi g"><i>السمك المطلوب</i><b>${R.hcm} سم</b><small>${R.rule}</small></div>
+  <div class="kpi"><i>خرسانة</i><b>${fmt2(R.conc*area)} م³</b><small>${fmt2(R.conc)} م³/م² × ${fmt(area)} م²</small></div>
+  <div class="kpi"><i>حديد</i><b>${fmt2(R.steel*area)} طن</b><small>${fmt(S.slab.steelKg)} كجم/م³</small></div>
+  <div class="kpi"><i>بلوكات (للهوردي)</i><b>${R.blocks?fmt(R.blocks*area)+' بلوكة':'—'}</b><small>${R.blocks?'12.5 بلوكة/م²':'مش بند في النظام ده'}</small></div>
+ </div>
+ <div class="note">الأسقف والبلاطات كلها داخلة في سعر العظم في شاشة التكلفة. الشاشة دي بتوريك السمك والكميات اللي المفروض تشوفها في الرسومات.</div></div>`;
+}
+function modTowers(){
+ const E=calc(),n=E.n;
+ const base=1,hr=E.hr;
+ const extraSteel=Math.max(0,n-10)*2;
+ const monthsAdd=Math.max(0,n-10)*0.15;
+ return `<div class="card"><h3>الأبراج من 10 لـ 20 دور</h3>
+ <div class="grid">
+  <div class="kpi ${n>10?'g':''}"><i>عدد الأدوار</i><b>${n}</b><small>${n>10?'داخل نطاق الأبراج':'تحت 10 أدوار'}</small></div>
+  <div class="kpi"><i>معامل تقوية الهيكل</i><b>${hr.toFixed(2)}</b><small>+${fmt((hr-1)*100)}% خرسانة وحديد</small></div>
+  <div class="kpi"><i>حديد إضافي</i><b>${extraSteel} كجم/م²</b><small>أعمدة وقلب المبنى</small></div>
+  <div class="kpi"><i>مدة إضافية</i><b>${fmt2(monthsAdd)} شهر</b><small>+ تنفيذ أبطأ للأدوار العالية</small></div>
+ </div>
+ ${n<=10?`<div class="banner" style="margin-top:10px">المبنى ${n} أدوار، فمفيش تعديلات أبراج. لو زوّدت الأدوار فوق 10، الشاشة دي هتحسب الزيادة لوحدها.</div>`:
+ `<div class="banner" style="margin-top:10px">من 10 أدوار وطالع: الأعمدة والقلب بيزيد فيهم الحديد، الخرسانة بتزيد ${fmt((hr-1)*100)}% في الحساب، ووقت التنفيذ بيطول. الأرقام دي افتراض هندسي للعرض، والتصميم بيحكم.</div>`}
+ <div class="card" style="background:#fbfcfe"><h3>اللي بيتغير في التكلفة</h3>
+ <div class="tw"><table><thead><tr><th>البند</th><th class="n">الحساب</th><th class="n">القيمة</th></tr></thead><tbody>
+  <tr><td>خرسانة المبنى</td><td class="n">${fmt(E.built)} م² × ${fmt2(E.cf)} × ${hr.toFixed(2)}</td><td class="n">${fmt(E.concVol)} م³</td></tr>
+  <tr><td>حديد المبنى</td><td class="n">${fmt(E.built)} م² × ${fmt(S.struct.steelKg)} × ${hr.toFixed(2)}</td><td class="n">${fmt2(E.steelT)} طن</td></tr>
+  <tr><td>بامب خرسانة (لازم فوق 10 أدوار)</td><td class="n">معدات</td><td class="n">${mil(n0(S.equip[2]?S.equip[2].q:0)*n0(S.equip[2]?S.equip[2].d:0)*n0(S.equip[2]?S.equip[2].r:0))} ج</td></tr>
+  <tr><td>مصاعد</td><td class="n">${E.lifts}</td><td class="n">${mil(E.liftC[0])} – ${mil(E.liftC[1])} ج</td></tr>
+ </tbody></table></div>
+ <div class="note">للأبراج كمان: مصعد مؤقت للعمال، سقالات على الأدوار العالية، ومصدر مياه وكهرباء موقع ثابت. دي مصاريف تنفيذ مش تقدير إنشائي، سجّلها في «المعدات» أو في «مصاريف أخرى» في شاشة الأرض.</div></div></div>`;
+}
+function modRebar(){
+ const E=calc(),rb=S.rebar;
+ let rows='',tot=0,totBuy=0;
+ E.rebar.forEach(x=>{tot+=x.all;totBuy+=x.buy;
+  rows+=`<tr><td>${x.d} مم</td><td class="n">${fmt(x.pc)}%</td><td class="n">${fmt2(x.kg)}</td><td class="n">${fmt(x.bars)}</td>
+  <td class="n">${fmt(x.laps)}</td><td class="n">${fmt2(x.lapLen*100)} سم</td><td class="n">${fmt2(x.waste)}</td><td class="n">${fmt2(x.buy)}</td></tr>`});
+ return `<div class="card"><h3>توزيع الحديد على الأقطار</h3>
+ <div class="f">
+  <div><label>16 مم %</label>${INP('rebar.m16',rb.m16)}</div>
+  <div><label>12 مم %</label>${INP('rebar.m12',rb.m12)}</div>
+  <div><label>10 مم %</label>${INP('rebar.m10',rb.m10)}</div>
+  <div><label>8 مم %</label>${INP('rebar.m8',rb.m8)}</div>
+  <div><label>طول الوصلة (× القطر)</label>${INP('rebar.lap',rb.lap)}</div>
+  <div><label>% الأسياخ اللي محتاجة وصلة</label>${INP('rebar.lapF',rb.lapF)}</div>
+  <div><label>الهالك %</label>${INP('rebar.waste',rb.waste)}</div>
+ </div>
+ <div class="tw"><table><thead><tr><th>القطر</th><th class="n">%</th><th class="n">كجم</th><th class="n">سيخ 12 م</th><th class="n">وصلات</th><th class="n">طول الوصلة</th><th class="n">هالك كجم</th><th class="n">شراء كجم</th></tr></thead>
+ <tbody>${rows}</tbody><tfoot><tr><th colspan="7">إجمالي الشراء (طن)</th><th class="n">${fmt2(totBuy/1000)}</th></tr></tfoot></table></div>
+ <div class="grid" style="margin-top:8px">
+  <div class="kpi"><i>حديد المبنى</i><b>${fmt2(E.steelT)} طن</b><small>قبل الوصلات والهالك</small></div>
+  <div class="kpi"><i>بعد الوصلات</i><b>${fmt2(tot/1000)} طن</b><small>+ ${fmt2((tot-E.steelT*1000)/1000)} طن وصلات</small></div>
+  <div class="kpi g"><i>الشراء</i><b>${fmt2(totBuy/1000)} طن</b><small>+ ${fmt(rb.waste)}% هالك</small></div>
+  <div class="kpi"><i>تكلفة الحديد</i><b>${mil(totBuy/1000*n0(S.rates.steelTon))} ج</b><small>${fmt(S.rates.steelTon)} ج/طن</small></div>
+ </div>
+ <div class="note">طول السيخ في السوق 12 متر. الوصلة = ${fmt(rb.lap)} × القطر (${fmt(rb.lap)} سم لسيخ 10 مم، ${fmt(rb.lap*1.6)} سم لسيخ 16 مم). نسبة الأسياخ اللي محتاجة وصلة افتراض (${fmt(rb.lapF)}%) لأن الأعمدة والكمرات أطول من 12 متر. عدّلها لو معاك تقريد من الرسومات.</div></div>`;
+}
+function modExcav(){
+ const E=calc();
+ const depth=n0(S.exc.d)||1.5, swell=n0(S.exc.swell)||1.25, rep=n0(S.exc.rep)||0.4, rate=n0(S.exc.rate);
+ const foot=E.area;
+ const vol=foot*depth;
+ const loose=vol*swell;
+ const back=vol*0.55;
+ const repVol=n0(S.exc.repOn)?foot*rep:0;
+ const trips=Math.ceil(loose/20);
+ return `<div class="card"><h3>الحفر والردم والإحلال</h3>
+ <div class="f w2">
+  <div><label>عمق الحفر (م)</label>${INP('exc.d',S.exc.d||1.5)}</div>
+  <div><label>معامل الانتفاش</label>${INP('exc.swell',S.exc.swell||1.25)}</div>
+  <div><label>سعر الحفر (ج/م³، اختياري)</label>${INP('exc.rate',S.exc.rate)}</div>
+  <div><label>طبقة الإحلال (م)</label>${INP('exc.rep',S.exc.rep||0.4)}</div>
+  <div class="chk"><input type="checkbox" ${S.exc.repOn?'checked':''} onchange="SET('exc.repOn',this.checked)"><span>فيه إحلال تحت القواعد</span></div>
+ </div>
+ <div class="tw"><table><tbody>
+  <tr><td>مساحة الحفر</td><td class="n">${fmt(foot)} م²</td></tr>
+  <tr><td>حجم الحفر</td><td class="n">${fmt(vol)} م³</td></tr>
+  <tr><td>حجم النقل (بعد الانتفاش ${fmt2(swell)})</td><td class="n">${fmt(loose)} م³ · ${trips} نقلة 20 م³</td></tr>
+  <tr><td>ردم من نفس الناتج</td><td class="n">${fmt(back)} م³</td></tr>
+  ${repVol?`<tr><td>إحلال (${fmt2(rep)} م)</td><td class="n">${fmt(repVol)} م³ رمل/زلط مدكوك</td></tr>`:''}
+  ${rate?`<tr><td>تكلفة الحفر</td><td class="n">${fmt(vol*rate)} ج</td></tr>`:''}
+ </tbody></table></div>
+ <div class="banner" style="margin-top:9px">الحفر والردم والإحلال داخلين في سعر العظم في المصادر، فمتحسبهمش تاني في التكلفة. الشاشة دي للكميات والتنسيق مع مقاول الحفر بس.</div>
+ <div class="note">عمق الحفر افتراضي ${fmt2(depth)} م. العمق الحقيقي من تقرير التربة ومنسوب الأساسات. الإحلال بيزيد لو التربة ضعيفة.</div></div>`;
+}
+function modFound(){
+ const F=found(),E=F.E;
+ return `<div class="card"><h3>وزن المبنى</h3>
+ <div class="tw"><table><tbody>
+  <tr><td>خرسانة الهيكل</td><td class="n">${fmt(E.built)} م² × ${fmt2(E.cf*E.hr)} م³/م² × 2.5 طن/م³</td><td class="n">${fmt(F.wConc)} طن</td></tr>
+  <tr><td>تشطيبات وحوائط</td><td class="n">${fmt(E.built)} م² × 0.35 طن/م²</td><td class="n">${fmt(F.wFin)} طن</td></tr>
+  <tr><td>حمل حي سكني</td><td class="n">${fmt(E.built)} م² × 0.20 طن/م²</td><td class="n">${fmt(F.wLive)} طن</td></tr>
+ </tbody><tfoot><tr><th>وزن المبنى الكلي</th><th></th><th class="n">${fmt(F.W)} طن</th></tr></tfoot></table></div>
+ <div class="f w2" style="margin-top:10px">
+  <div><label>قدرة تحمل التربة (كجم/سم²)</label>${INP('found.soil',S.found.soil)}</div>
+  <div><label>قطر الخازوق (م)</label>${INP('found.pd',S.found.pd)}</div>
+  <div><label>طول الخازوق (م)</label>${INP('found.pl',S.found.pl)}</div>
+  <div><label>احتكاك جسم الخازوق (طن/م²)</label>${INP('found.fr',S.found.fr)}</div>
+  <div><label>مقاومة القاعدة (طن/م²)</label>${INP('found.eb',S.found.eb)}</div>
+  <div><label>تكلفة تنفيذ الخازوق (ج/متر)</label>${INP('found.bore',S.found.bore)}</div>
+  <div><label>سمك اللبشة (سم، 0 = تلقائي)</label>${INP('found.rt',S.found.rt)}</div>
+ </div></div>
+ <div class="card"><h3>نوع الأساس المقترح</h3>
+ <div class="tw"><table><tbody>
+  <tr><td>قدرة التربة</td><td class="n">${fmt2(F.soil)} كجم/سم² = ${fmt2(F.cap)} طن/م²</td></tr>
+  <tr><td>مساحة قواعد مطلوبة</td><td class="n">${fmt(F.need)} م²</td></tr>
+  <tr><td>مسطح الدور</td><td class="n">${fmt(F.foot)} م²</td></tr>
+  <tr><td>نسبة مساحة القواعد للمسطح</td><td class="n"><b>${fmt2(F.ratio)}%</b></td></tr>
+ </tbody></table></div>
+ <div class="banner ${F.ratio>65?'red':''}" style="margin-top:9px"><b>${F.type}</b> — ${F.note}<br>
+ <span class="mini">القاعدة: أقل من 40% قواعد منفصلة · من 40% لـ 65% لبشة · أكبر من 65% خوازيق ولبشة.</span></div></div>
+ <div class="card"><h3>الخوازيق</h3>
+ <div class="tw"><table><tbody>
+  <tr><td>قدرة الخازوق الواحد</td><td class="n">${fmt(F.capPile)} طن</td></tr>
+  <tr><td>عدد الخوازيق (بزيادة 15%)</td><td class="n">${F.pCount} خازوق</td></tr>
+  <tr><td>خرسانة الخوازيق</td><td class="n">${fmt(F.pConc)} م³</td></tr>
+  <tr><td>حديد الخوازيق</td><td class="n">${fmt2(F.pSteel)} طن</td></tr>
+  <tr><td>أسمنت الخوازيق</td><td class="n">${fmt(F.pBags)} شيكارة (${fmt2(F.pCement)} طن)</td></tr>
+  <tr><td>تكلفة الخوازيق التقديرية</td><td class="n"><b>${mil(F.pCost)} ج</b></td></tr>
+ </tbody></table></div>
+ <div class="note">قدرة الخازوق = الاحتكاك + مقاومة القاعدة = <b>${fmt(F.capPile)} طن</b>.</div>
+ <div class="note" dir="ltr" style="text-align:left;font-variant-numeric:tabular-nums">π × ${fmt2(F.D)} × ${fmt2(F.L)} × ${fmt2(F.fr)} + (π × ${fmt2(F.D)}² ÷ 4) × ${fmt2(F.eb)} = ${fmt(F.capPile)} t</div>
+ <div class="note">تكلفة الخازوق = خرسانة + حديد + ${fmt(F.pRate)} ج/متر تنفيذ.</div>
+ <div class="banner" style="margin-top:8px">الخوازيق محتاجة تقرير تربة. الأرقام دي تقدير للعرض، والعدد والقطر والعمق من التقرير. لو معاك عرض مقاول، اكتبه في «بنود بأرقامك» في شاشة التكلفة.</div></div>
+ <div class="card"><h3>اللبشة</h3>
+ <div class="tw"><table><tbody>
+  <tr><td>سمك اللبشة</td><td class="n">${fmt(F.rTh)} سم</td></tr>
+  <tr><td>خرسانة اللبشة</td><td class="n">${fmt(F.rConc)} م³</td></tr>
+  <tr><td>حديد اللبشة</td><td class="n">${fmt2(F.rSteel)} طن</td></tr>
+  <tr><td>تكلفة اللبشة</td><td class="n"><b>${mil(F.rCost)} ج</b></td></tr>
+ </tbody></table></div>
+ <div class="note">سمك اللبشة التلقائي = 40 + 4 × عدد الأدوار (سم)، بحد أقصى 100 سم. الحديد 110 كجم/م³ (افتراض للبشة).</div></div>
+ <div class="card"><h3>القواعد المنفصلة (لو النوع ده)</h3>
+ <div class="tw"><table><tbody>
+  <tr><td>عدد القواعد التقديري</td><td class="n">${F.fCount}</td></tr>
+  <tr><td>خرسانة القواعد والميدات</td><td class="n">${fmt(F.fConc)} م³</td></tr>
+  <tr><td>حديد القواعد</td><td class="n">${fmt2(F.fSteel)} طن</td></tr>
+ </tbody></table></div>
+ <div class="note">داخل في سعر العظم. البند ده للمراجعة مع المقاول بس.</div></div>`;
+}
+
+/* ============ شاشات 3: العزل، المباني، المدة، الشدات، الخلط، الفحص، المصادر، التقرير ============ */
+function modRoof(){
+ const E=calc();
+ const oz=S.roof.type||'memb',O=OZ.find(x=>x[0]===oz)||OZ[0];
+ const th=n0(S.roof.thermal)||35;
+ const area=E.roofA;
+ const costLo=area*O[2]+area*th, costHi=area*O[3]+area*th;
+ const par=2*(mason().w+mason().dep);
+ return `<div class="card"><h3>عزل الأسطح</h3>
+ <div class="f w2">
+  <div><label>نوع العزل المائي</label>${SEL('roof.type',oz,OZ.map(o=>[o[0],o[1]]))}</div>
+  <div><label>العزل الحراري (ج/م²)</label>${INP('roof.thermal',S.roof.thermal)}</div>
+ </div>
+ <div class="tw"><table><thead><tr><th>النوع</th><th class="n">من</th><th class="n">إلى</th><th class="n">للمتر مع الحراري</th></tr></thead><tbody>
+ ${OZ.map(o=>`<tr><td>${o[1]}</td><td class="n">${fmt(o[2])}</td><td class="n">${fmt(o[3])}</td><td class="n">${fmt(o[2]+th)} – ${fmt(o[3]+th)}</td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="grid" style="margin-top:8px">
+  <div class="kpi"><i>مساحة السطح</i><b>${fmt(area)} م²</b><small>مساحة الدور</small></div>
+  <div class="kpi g"><i>تكلفة العزل</i><b>${mil(costLo)} – ${mil(costHi)} ج</b><small>${O[1]} + حراري</small></div>
+  <div class="kpi"><i>محيط السطح</i><b>${fmt2(par)} م</b><small>سور السطح</small></div>
+  <div class="kpi"><i>داخل التكلفة؟</i><b>أيوه</b><small>بند ${fmt(S.rates.insLo)}–${fmt(S.rates.insHi)} ج/م²</small></div>
+ </div>
+ <div class="note">أسعار العزل من مصدرين منشورين: أسمنتي مرن 120–230، ممبرين بيتوميني 160–300، ألواح فوم 200–450، فوم رش 350–650 جنيه للمتر. العزل الحراري افتراض ${fmt(th)} ج/م²، عدّله بسعر السوق عندك.</div>
+ <div class="note">خطوات التنفيذ اللي بتفرق في السعر: تنظيف وتسوية السطح، طبقة ميول، برايمر، العزل المائي، اختبار غمر 48 ساعة، العزل الحراري، طبقة حماية، ثم التشطيب.</div></div>`;
+}
+function modMasonry(){
+ const M=mason(),E=M.E;
+ const finMid=(E.fin[0]+E.fin[1])/2;
+ let frows='';
+ FINMIX.forEach(x=>{frows+=`<tr><td>${x[0]}</td><td class="n">${fmt(x[1])}%</td><td class="n">${fmt(finMid*x[1]/100)}</td></tr>`});
+ return `<div class="card"><h3>نظام المباني</h3>
+ <div class="f w2">
+  <div><label>النظام</label>${SEL('walls.sys',S.walls.sys,[['mix','خارجي طوبة + داخلي نص طوبة'],['full','كله طوبة كاملة'],['half','كله نص طوبة']])}</div>
+  <div><label>نوع الطوب ومقاسه</label>${SEL('walls.brk',S.walls.brk,Object.keys(BRK).map(k=>[k,k]))}</div>
+  <div><label>عرض الواجهة (م)</label>${INP('walls.fw',S.walls.fw||Math.round(M.w*10)/10)}</div>
+  <div><label>ارتفاع الدور (م)</label>${INP('walls.hF',S.walls.hF)}</div>
+  <div><label>فتحات % (شبابيك وأبواب)</label>${INP('walls.open',S.walls.open)}</div>
+  <div><label>حوائط داخلية (× المساحة المبنية)</label>${INP('walls.intR',S.walls.intR)}</div>
+  <div><label>واجهات سيراميك % من الواجهة</label>${INP('walls.cer',S.walls.cer)}</div>
+ </div>
+ <div class="tw"><table><tbody>
+  <tr><td>محيط الدور</td><td class="n">${fmt2(M.per)} م (${fmt2(M.w)} × ${fmt2(M.dep)})</td></tr>
+  <tr><td>مساحة الحوائط الخارجية</td><td class="n">${fmt(M.extA)} م²</td></tr>
+  <tr><td>مساحة الحوائط الداخلية</td><td class="n">${fmt(M.intArea)} م²</td></tr>
+  <tr><td>طوبة كاملة</td><td class="n">${fmt(M.fullA)} م² → ${fmt(M.fullN)} طوبة</td></tr>
+  <tr><td>نص طوبة</td><td class="n">${fmt(M.halfA)} م² → ${fmt(M.halfN)} طوبة</td></tr>
+  <tr><td><b>إجمالي الطوب</b></td><td class="n"><b>${fmt(M.total)} طوبة</b> (${fmt2(M.total/1000)} ألف)</td></tr>
+  <tr><td>واجهات سيراميك</td><td class="n">${fmt(M.cerA)} م²</td></tr>
+  <tr><td>تكلفة الطوب</td><td class="n">${mil(M.cost)} ج</td></tr>
+  <tr><td>أسمنت المونة</td><td class="n">${fmt2(M.mortCem)} طن</td></tr>
+ </tbody></table></div>
+ <div class="note">عدد الطوب لكل م² حسب المقاس: قياسي 110 (كاملة) / 55 (نص) · صغير 22 سم: 134 / 67 · صغير 20 سم: 146 / 73. مساحة الحوائط الخارجية = المحيط × ارتفاع الدور × عدد الأدوار − الفتحات.</div></div>
+ <div class="card"><h3>التشطيبات حسب المستوى</h3>
+ <div class="tw"><table><thead><tr><th>البند</th><th class="n">% من التشطيب</th><th class="n">التكلفة (وسط)</th></tr></thead><tbody>${frows}</tbody>
+ <tfoot><tr><th>إجمالي التشطيب (${esc(E.G[1])})</th><th class="n">100%</th><th class="n">${fmt(finMid)}</th></tr></tfoot></table></div>
+ <div class="note">النسب من مقايسة منشورة لشقة 100 متر سوبر لوكس. التشطيب بيتحسب على المساحة المبنية (${fmt(E.built)} م²) بسعر المستوى في شاشة التكلفة.</div></div>`;
+}
+function modDuration(){
+ const E=calc();
+ const start=new Date();
+ const end=new Date(start.getTime()+E.months*30.44*864e5);
+ const f=d=>`${d.getDate()} ${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][d.getMonth()]} ${d.getFullYear()}`;
+ let rows='',c=0;
+ (S.stages||[]).forEach(s=>{
+  const st=new Date(start.getTime()+c*30.44*864e5);c+=n0(s.m);
+  const en=new Date(start.getTime()+c*30.44*864e5);
+  rows+=`<tr><td>${esc(s.n)}</td><td class="n">${fmt2(s.m)}</td><td class="n">${fmt(st.getMonth()+1)}/${st.getFullYear()}</td><td class="n">${fmt(en.getMonth()+1)}/${en.getFullYear()}</td></tr>`;
+ });
+ return `<div class="card"><h3>مدة التنفيذ</h3>
+ <div class="grid">
+  <div class="kpi g"><i>المدة الإجمالية</i><b>${fmt2(E.months)} شهر</b><small>${fmt2(E.months/12)} سنة</small></div>
+  <div class="kpi"><i>البداية</i><b>${f(start)}</b><small>لو بدأت النهاردة</small></div>
+  <div class="kpi"><i>التسليم المتوقع</i><b>${f(end)}</b><small>بعد ${fmt2(E.months)} شهر</small></div>
+  <div class="kpi"><i>مراحل</i><b>${(S.stages||[]).length}</b><small>قابلة للتعديل</small></div>
+ </div>
+ <div class="tw" style="margin-top:8px"><table><thead><tr><th>المرحلة</th><th class="n">مدة</th><th class="n">من</th><th class="n">إلى</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="bar"><button class="s" onclick="autoDuration()">احسب المدة من عدد الأدوار</button><button class="s" onclick="go('#/m/schedule')">توزيع الفلوس</button></div>
+ <div class="note">المدة دي للمبنى ${E.n} أدوار بمساحة ${fmt(E.area)} م² للدور. الأبراج فوق 10 أدوار بتاخد وقت أطول، وشاشة «الأبراج» بتحسب الزيادة.</div></div>`;
+}
+function modFormwork(){
+ return `<div class="card"><h3>فك الشدات</h3>
+ <div class="tw"><table><thead><tr><th>العنصر</th><th class="n">الفك</th><th>السبب</th></tr></thead><tbody>
+  <tr><td>جوانب الأعمدة</td><td class="n">2–3 أيام</td><td>الخرسانة بتشيل نفسها في الجوانب</td></tr>
+  <tr><td>جوانب الكمرات</td><td class="n">7 أيام</td><td>البلاطة اللي فوق لسه محتاجة الشدة</td></tr>
+  <tr><td>أسفل البلاطات والكمرات</td><td class="n">14 يوم</td><td>لحد ما الخرسانة توصل 75% من المقاومة</td></tr>
+  <tr><td>الشنايش (Props) تحت البلاطات الواسعة)</td><td class="n">21–28 يوم</td><td>بحور أكبر من 6 متر</td></tr>
+  <tr><td>فك كامل بعد اختبار المكعبات</td><td class="n">28 يوم</td><td>مقاومة التصميم</td></tr>
+ </tbody></table></div>
+ <div class="note">الفك بيعتمد على مقاومة المكعبات مش على الأيام بس. في الشتا الفك بيتأخر، وفي الأسمنت سريع التصلب بيقرب.</div>
+ <div class="banner" style="margin-top:8px">لو فكيت بدري، البلاطة بترخم وبتعمل شروخ مش بتتشافى. الفرق في المدة أيام، والفرق في التكلفة ترميم.</div></div>
+ <div class="card"><h3>الشدات المطلوبة</h3>
+ <div class="tw"><table><tbody>
+  <tr><td>مساحة شدات البلاطات (تقديري)</td><td class="n">${fmt(calc().built*1.0)} م²</td></tr>
+  <tr><td>شدات الأعمدة والكمرات (تقديري)</td><td class="n">${fmt(calc().built*1.2)} م²</td></tr>
+  <tr><td>عدد أدوار الشدات المطلوبة</td><td class="n">3 أدوار</td></tr>
+ </tbody></table></div>
+ <div class="note">مساحة الشدات = المساحة المبنية × 2.2 (افتراض للعرض). لو بتتعاقد بمقطوعة، الشدات داخل سعر العظم.</div></div>`;
+}
+function modMixing(){
+ const E=calc(),r=S.rates;
+ const cem=n0(S.mix.cem)||n0(r.cementKgM3),wc=n0(S.mix.wc)||0.5,slump=n0(S.mix.slump)||12;
+ const water=cem*wc;
+ const tests=Math.max(1,Math.ceil(E.concVol/100));
+ return `<div class="card"><h3>الخلطة</h3>
+ <div class="f w2">
+  <div><label>أسمنت (كجم/م³)</label>${INP('mix.cem',S.mix.cem||r.cementKgM3)}</div>
+  <div><label>نسبة الماء/الأسمنت</label>${INP('mix.wc',S.mix.wc||0.5)}</div>
+  <div><label>الهبوط المطلوب (سم)</label>${INP('mix.slump',S.mix.slump||12)}</div>
+ </div>
+ <div class="tw"><table><tbody>
+  <tr><td>ماء لكل م³</td><td class="n">${fmt2(water)} لتر</td></tr>
+  <tr><td>رمل لكل م³</td><td class="n">${fmt2(r.sandM3)} م³</td></tr>
+  <tr><td>زلط لكل م³</td><td class="n">${fmt2(r.gravelM3)} م³</td></tr>
+  <tr><td>خرسانة المبنى</td><td class="n">${fmt(E.concVol)} م³</td></tr>
+  <tr><td>عدد مكعبات الاختبار</td><td class="n">${tests} مجموعة (كل 100 م³)</td></tr>
+  <tr><td>الغمر (Curing)</td><td class="n">7 أيام</td></tr>
+ </tbody></table></div>
+ <div class="note">الخلطة التنفيذية 350 كجم أسمنت لكل متر مكعب من مصدر منشور. نسبة الماء للأسمنت 0.5 والهبوط 12 سم افتراضات للعرض.</div></div>
+ <div class="card"><h3>الجودة</h3>
+ <ul class="tight">
+  <li>غطاء خرساني: 2.5 سم للبلاطات والكمرات، 4 سم للأساسات المعرضة للتربة.</li>
+  <li>مكعبات اختبار كل 100 م³ أو كل دور، 3 مكعبات للمرحلة الواحدة، وتكسر 7 و28 يوم.</li>
+  <li>الدمك بالهزاز لحد ما تختفي الفقاعات، وممنوع إضافة مية بعد الخلط.</li>
+  <li>الغمر 7 أيام متصلة، والشدة تتشال بعد نتيجة المكعبات مش بعد الأيام بس.</li>
+  <li>ممنوع صب في حرارة عالية أو مطر، ولو اضطررت استخدم مؤخّر شك.</li>
+ </ul></div>`;
+}
+function modCheck(){
+ const E=calc(),F=found(),M=mason(),p=S.proj;
+ const iss=[];
+ const add=(lvl,t,fix)=>iss.push({lvl,t,fix});
+ if(!n0(p.floorArea))add('no','مساحة الدور مش مكتوبة','افتح شاشة بيانات المشروع واكتب المساحة');
+ if(!n0(p.floors))add('no','عدد الأدوار مش مكتوب','افتح شاشة بيانات المشروع');
+ if(n0(p.floors)>20)add('no','عدد الأدوار أكبر من 20','الحاسبة مبنية لحد 20 دور');
+ if(!n0(S.land.price))add('warn','سعر الأرض مش مكتوب','من غير الأرض التكلفة الإجمالية ناقصة');
+ if(!E.units)add('warn','مفيش وحدات','اكتب عدد الوحدات في شاشة تقسيم الأدوار');
+ if(!n0(S.sale.market))add('warn','سعر السوق مش مكتوب','مش هتعرف الربح الفعلي ولا الهامش');
+ const pSum=(S.stages||[]).reduce((s,x)=>s+n0(x.p),0);
+ if(Math.abs(pSum-100)>0.6)add('warn','نسب المراحل مجموعها '+fmt(pSum)+'%','عدّلها في الجدول الزمني');
+ if(F.ratio>65&&!n0(S.extras.piles))add('warn','الأساس المقترح خوازيق ومفيش رقم للخوازيق','اكتب عرض مقاول الخوازيق في شاشة التكلفة');
+ if(F.ratio>65&&!n0(S.land.soil))add('warn','محتاج تقرير تربة','مصاريف التقرير في شاشة الأرض');
+ if(n0(p.res)<3)add('warn','الاحتياطي قليل ('+fmt(p.res)+'%)','أسعار السوق بتتحرك، خليك 5% على الأقل');
+ if(!n0(S.rates.shLo)||!n0(S.rates.shHi))add('no','سعر العظم مش مكتوب','شاشة تكلفة المبنى');
+ if(M.total&&n0(S.rates.brickPerM2)&&M.total<calc().Q.bricks*0.6)add('warn','عدد الطوب في المباني أقل من معدل الخامات','راجع مساحة الحوائط أو نوع الطوب');
+ if(n0(S.sale.market)&&n0(S.sale.market)<E.priceM)add('warn','سعر السوق أقل من سعر التكلفة+الربح','يا تخفّض التكلفة يا ترفع السعر يا تعيد النظر في الأرض');
+ const bad=iss.filter(x=>x.lvl==='no').length,warn=iss.filter(x=>x.lvl==='warn').length;
+ const jump=t=>({'مساحة':'project','أدوار':'project','أرض':'land','وحدات':'floors','سوق':'land','مراحل':'schedule','خوازيق':'found','تربة':'land','احتياطي':'project','عظم':'cost','طوب':'masonry','الأساس':'found'});
+ return `<div class="card"><h3>فحص المدخلات</h3>
+ <div class="grid">
+  <div class="kpi ${bad?'':'g'}"><i>نواقص</i><b>${bad}</b><small>لازم تتصلح</small></div>
+  <div class="kpi"><i>تنبيهات</i><b>${warn}</b><small>تحتاج مراجعة</small></div>
+  <div class="kpi"><i>الإجمالي</i><b>${mil(E.invest)} ج</b><small>${fmt(E.built)} م²</small></div>
+  <div class="kpi"><i>الأساس</i><b>${F.type}</b><small>${fmt2(F.ratio)}% من المسطح</small></div>
+ </div>
+ ${iss.length?`<div class="tw" style="margin-top:9px"><table><thead><tr><th>الحالة</th><th>الملاحظة</th><th>اللي تعمله</th></tr></thead><tbody>
+ ${iss.map(x=>`<tr><td><span class="tag ${x.lvl==='no'?'no':'warn'}">${x.lvl==='no'?'ناقص':'تنبيه'}</span></td><td>${esc(x.t)}</td><td class="mini">${esc(x.fix)}</td></tr>`).join('')}
+ </tbody></table></div>`:`<div class="banner" style="margin-top:9px">كل حاجة مكتملة. الأرقام جاهزة للتقرير.</div>`}
+ <div class="bar"><button class="s" onclick="go('#/m/report')">افتح التقرير</button></div></div>`;
+}
+function modSources(){
+ const tb=l=>`<div class="tw"><table><thead><tr><th>المصدر والتاريخ</th><th>اللي قاله</th><th>الرابط</th></tr></thead><tbody>
+ ${l.map(s=>`<tr><td>${esc(s[0])}</td><td class="mini" style="white-space:normal">${esc(s[1])}</td><td dir="ltr" class="mini" style="word-break:break-all"><a href="${esc(s[2])}" target="_blank" rel="noopener">${esc(s[2].replace(/^https?:\/\//,''))}</a></td></tr>`).join('')}
+ </tbody></table></div>`;
+ return `<div class="card"><h3>مصادر أسعار العظم والمواد</h3>${tb(SRC1)}
+ <div class="note">النطاق المستخدم لمتر العظم ${fmt(S.rates.shLo)} إلى ${fmt(S.rates.shHi)} جنيه هو المصادر الأولى مع بعض. دي أسعار سوق معلنة على مواقع، مش عروض مقاولين ولا تسعيرة رسمية.</div></div>
+ <div class="card"><h3>مصادر التشطيب والعزل والمصعد والمصنعية</h3>${tb(SRC2)}
+ <div class="note">أسعار التشطيب للمتر الكامل على المفتاح، فبتتضاف على العظم. معدلات الخرسانة والحديد لكل متر، ونسبة المصنعية، ومعامل المنطقة، والاحتياطي: افتراضات قابلة للتعديل، مش من مصدر منشور.</div></div>
+ <div class="card"><h3>أسعار ثابتة في الحاسبة</h3>
+ <div class="tw"><table><tbody>
+  <tr><td>خرسانة جهد 250</td><td class="n">3,599 ج/م³</td><td class="mini">نشرة وزارة الإسكان، 27 نوفمبر 2026</td></tr>
+  <tr><td>حديد عز</td><td class="n">40,850 ج/طن</td><td class="mini">banker.news، 2 ديسمبر 2026</td></tr>
+  <tr><td>أسمنت</td><td class="n">4,200 ج/طن</td><td class="mini">egy2day، 6 ديسمبر 2026</td></tr>
+  <tr><td>طوب طفلي مثقب</td><td class="n">3,100 ج/ألف</td><td class="mini">borsaegy، 8 ديسمبر 2026</td></tr>
+ </tbody></table></div>
+ <div class="note">لو الأسعار اتحركت، عدّلها من شاشة تكلفة المبنى، والتقرير هياخد الأرقام الجديدة.</div></div>`;
+}
+/* ---------------- التقرير ---------------- */
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function todayTxt(){const d=new Date();return `${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`}
+function reportData(){
+ const E=calc(),F=found(),M=mason();
+ const S1=[['الملخص','',null,'',''],];
+ const rows=[];
+ const push=(sec,no,item,val,unit,note)=>rows.push([sec,no,item,val,unit,note]);
+ const H=['القسم','رقم','البند','القيمة','الوحدة','ملاحظة'];
+ /* الملخص */
+ push('الملخص','1','المساحة المبنية',Math.round(E.built),'م²',`${E.n} أدوار × ${Math.round(E.area)} م²`);
+ push('الملخص','2','المساحة القابلة للبيع',Math.round(E.sellable),'م²',`${E.units} وحدة`);
+ push('الملخص','3','تكلفة المبنى (وسط)',Math.round(E.mid),'ج','عظم + تشطيب + عزل + مصاعد');
+ push('الملخص','4','تكلفة المبنى من',Math.round(E.tot[0]),'ج','');
+ push('الملخص','5','تكلفة المبنى إلى',Math.round(E.tot[1]),'ج','');
+ push('الملخص','6','سعر المتر المبني',Math.round(E.perM),'ج/م²','');
+ push('الملخص','7','الأرض والمصاريف الأخرى',Math.round(E.land+E.other),'ج','');
+ push('الملخص','8','إجمالي التكلفة',Math.round(E.invest),'ج','');
+ push('الملخص','9','سعر البيع المطلوب للمتر',Math.round(E.priceM),'ج/م²',`بربح ${Math.round(E.profitPct)}%`);
+ push('الملخص','10','سعر الوحدة المطلوب',Math.round(E.priceU),'ج','');
+ /* الأساس */
+ push('وزن المبنى ونوع الأساس','1','وزن المبنى',Math.round(F.W),'طن','خرسانة + تشطيبات + حمل حي');
+ push('وزن المبنى ونوع الأساس','2','قدرة تحمل التربة',F.soil,'كجم/سم²','');
+ push('وزن المبنى ونوع الأساس','3','مساحة القواعد المطلوبة',Math.round(F.need),'م²','');
+ push('وزن المبنى ونوع الأساس','4','نسبة القواعد للمسطح',Math.round(F.ratio*10)/10,'%','');
+ push('وزن المبنى ونوع الأساس','5','نوع الأساس',F.type,'','');
+ /* الخوازيق */
+ push('الخوازيق','1','قدرة الخازوق الواحد',Math.round(F.capPile),'طن',`قطر ${F.D} م × طول ${F.L} م`);
+ push('الخوازيق','2','عدد الخوازيق',F.pCount,'عدد','');
+ push('الخوازيق','3','خرسانة الخوازيق',Math.round(F.pConc),'م³','');
+ push('الخوازيق','4','حديد الخوازيق',Math.round(F.pSteel*10)/10,'طن','');
+ push('الخوازيق','5','أسمنت الخوازيق',Math.round(F.pBags),'شيكارة','');
+ push('الخوازيق','6','تكلفة الخوازيق',Math.round(F.pCost),'ج','تقديري');
+ /* اللبشة */
+ push('اللبشة','1','سمك اللبشة',F.rTh,'سم','');
+ push('اللبشة','2','خرسانة اللبشة',Math.round(F.rConc),'م³','');
+ push('اللبشة','3','حديد اللبشة',Math.round(F.rSteel*10)/10,'طن','');
+ push('اللبشة','4','تكلفة اللبشة',Math.round(F.rCost),'ج','');
+ /* الهيكل */
+ push('الهيكل الخرساني','1','حجم الخرسانة',Math.round(E.concVol),'م³',`${Math.round(E.cf*100)/100} م³/م²`);
+ push('الهيكل الخرساني','2','حديد التسليح',Math.round(E.steelT*10)/10,'طن','');
+ push('الهيكل الخرساني','3','أسمنت',Math.round(E.Q.bags),'شيكارة','');
+ push('الهيكل الخرساني','4','رمل',Math.round(E.Q.sand),'م³','');
+ push('الهيكل الخرساني','5','زلط',Math.round(E.Q.gravel),'م³','');
+ push('الهيكل الخرساني','6','طوب',Math.round(M.total),'طوبة',`${M.fullN?Math.round(M.fullN):0} كاملة + ${Math.round(M.halfN)} نص`);
+ push('الهيكل الخرساني','7','خامات الخرسانة والحديد',Math.round(E.matCost),'ج','');
+ /* الإجمالي */
+ push('الإجمالي','1','العظم',Math.round((E.shell[0]+E.shell[1])/2),'ج','');
+ push('الإجمالي','2','التشطيب',Math.round((E.fin[0]+E.fin[1])/2),'ج',E.G[1]);
+ push('الإجمالي','3','العزل',Math.round((E.ins[0]+E.ins[1])/2),'ج','');
+ push('الإجمالي','4','المصاعد',Math.round((E.liftC[0]+E.liftC[1])/2),'ج',`${E.lifts} مصعد`);
+ push('الإجمالي','5','بنود بأرقامك',Math.round(E.ex),'ج','');
+ push('الإجمالي','6','معدات',Math.round(E.eq),'ج','');
+ push('الإجمالي','7','الاحتياطي',Math.round(E.mid*E.res/(100+E.res)),'ج',`${Math.round(E.res)}%`);
+ push('الإجمالي','8','إجمالي المبنى',Math.round(E.mid),'ج','');
+ /* الطريقة السريعة */
+ for(let n=8;n<=20;n++){
+  const built=E.area*n, cost=built*E.perM;
+  push('الطريقة السريعة (8-20 دور)',String(n-7),`${n} دور (${Math.round(built)} م²)`,Math.round(cost),'ج',`${Math.round(E.perM)} ج/م²`);
+ }
+ return {H,rows,E,F,M};
+}
+function modReport(){
+ const R=reportData(),E=R.E,F=R.F;
+ const secs=[...new Set(R.rows.map(r=>r[0]))];
+ let html=`<div id="report">
+ <div class="rh"><div><h2>مقايسة تقديرية — ${esc(S.proj.name||'مشروع بدون اسم')}</h2>
+ <div class="mini">${esc(S.proj.client?'العميل: '+S.proj.client+' · ':'')}${E.n} أدوار · ${fmt(E.area)} م² للدور · ${esc(E.G[1])}</div></div>
+ <div class="m">التاريخ: ${todayTxt()}<br>أسعار السوق: ${SRC_DATE}</div></div>`;
+ secs.forEach(s=>{
+  html+=`<h4>${esc(s)}</h4><div class="tw"><table><thead><tr><th>رقم</th><th>البند</th><th class="n">القيمة</th><th>الوحدة</th><th>ملاحظة</th></tr></thead><tbody>`;
+  R.rows.filter(r=>r[0]===s).forEach(r=>{html+=`<tr><td>${r[1]}</td><td>${esc(r[2])}</td><td class="n"><b>${typeof r[3]==='number'?fmt(r[3]):esc(r[3])}</b></td><td>${esc(r[4])}</td><td class="mini">${esc(r[5])}</td></tr>`});
+  html+='</tbody></table></div>';
+ });
+ html+=`<h4>ملاحظات التقرير</h4>
+ <div class="note">· الأرقام تقديرية من أسعار سوق منشورة بتاريخ ${SRC_DATE}، مش عرض سعر مقاول.
+ · الهيكل شامل الحفر والأساسات والأعمدة والأسقف والطوب، ومش شامل الأرض والتصاريح والتصميم وخزان المياه والمطابخ والأجهزة وفوائد التمويل.
+ · الأساس المقترح ${esc(F.type)} بناءً على وزن ${fmt(F.W)} طن وقدرة تربة ${fmt2(F.soil)} كجم/سم². الخوازيق تحتاج تقرير تربة.
+ · الخوازيق واللبشة أرقام تقديرية للعرض، والتصميم الإنشائي هو المرجع.</div>
+ <div class="mini" style="margin-top:10px;text-align:center">${APP} ${VER} · ${todayTxt()}</div></div>`;
+ return `<div class="bar noprint">
+  <button class="b" onclick="doPrint()">طباعة / PDF</button>
+  <button class="s" onclick="exportXlsx()">تصدير Excel</button>
+  <button class="s" onclick="shareReport()">مشاركة النص</button>
+  <button class="s" onclick="go('#/m/check')">فحص المدخلات</button></div>${html}`;
+}
+function exportXlsx(){
+ const R=reportData();
+ const rows=[[APP+' — مقايسة تقديرية'],[S.proj.name||'مشروع بدون اسم'],['التاريخ',todayTxt()],['أسعار السوق',SRC_DATE],[]];
+ rows.push(['القسم','رقم','البند','القيمة','الوحدة','ملاحظة']);
+ R.rows.forEach(r=>rows.push([r[0],r[1],r[2],r[3],r[4],r[5]]));
+ rows.push([]);
+ rows.push(['إجمالي التكلفة',Math.round(R.E.invest),'ج']);
+ rows.push(['سعر البيع المطلوب للمتر',Math.round(R.E.priceM),'ج/م²']);
+ xlsx(rows,'مقايسة-'+(S.proj.name||'مشروع')+'.xlsx');
+ toast('التقرير اتنزل Excel');
+}
+async function shareReport(){
+ const R=reportData(),E=R.E,F=R.F;
+ const t=`مقايسة ${S.proj.name||''} — ${todayTxt()}
+${E.n} أدوار · ${fmt(E.built)} م² مبني · ${E.units} وحدة
+تكلفة المبنى: ${fmt(E.mid)} ج (${fmt(E.perM)} ج/م²)
+إجمالي التكلفة مع الأرض: ${fmt(E.invest)} ج
+سعر البيع المطلوب: ${fmt(E.priceM)} ج/م² · ${fmt(E.priceU)} ج/وحدة
+الأساس: ${F.type} · وزن المبنى ${fmt(F.W)} طن
+أسعار السوق بتاريخ ${SRC_DATE} — تقديري مش عرض مقاول.`;
+ try{if(navigator.share){await navigator.share({title:'مقايسة',text:t})}else{await navigator.clipboard.writeText(t);toast('اتنسخ النص')}}
+ catch(e){toast('المشاركة اتلغت')}
+}
+
+/* ============ التنقل والواجهة ============ */
+const ICO={project:'<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',land:'<path d="M3 20h18"/><path d="M12 4v10"/><path d="M8 8l4-4 4 4"/><circle cx="12" cy="17" r="2.2"/>',cost:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',floors:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/>',schedule:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>',facade:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h18"/><circle cx="12" cy="12" r="2"/>',report:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7"/>',mats:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',equip:'<rect x="2" y="10" width="12" height="7" rx="1"/><path d="M14 12h4l3 3v2h-7"/><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',struct:'<rect x="3" y="4" width="18" height="4"/><rect x="6" y="8" width="3" height="12"/><rect x="15" y="8" width="3" height="12"/>',slabs:'<path d="M3 9h18M3 15h18"/><path d="M6 9v6M18 9v6"/>',towers:'<rect x="6" y="2" width="12" height="20" rx="1"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/>',rebar:'<path d="M4 4v16M10 4v16M16 4v16M22 4v16"/><path d="M2 9h20M2 15h20"/>',excav:'<path d="M3 20h18M6 20V9l6-5 6 5v11"/><path d="M9 20v-5h6v5"/>',found:'<path d="M2 18h20M5 18V9h14v9"/><path d="M8 9V6h8v3"/>',roof:'<path d="M2 12l10-8 10 8"/><path d="M5 12v8h14v-8"/><path d="M9 20v-5h6v5"/>',masonry:'<rect x="2" y="5" width="9" height="5"/><rect x="13" y="5" width="9" height="5"/><rect x="2" y="14" width="5" height="5"/><rect x="9" y="14" width="6" height="5"/><rect x="17" y="14" width="5" height="5"/>',duration:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',formwork:'<path d="M3 6h18M3 18h18"/><path d="M6 6v12M12 6v12M18 6v12"/>',mixing:'<path d="M9 3h6M10 3v5l-5 9a3 3 0 003 4h8a3 3 0 003-4l-5-9V3"/><path d="M7 15h10"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',sources:'<path d="M4 4h7v16H4zM13 4h7v16h-7z"/><path d="M7 8h1M7 12h1M16 8h1M16 12h1"/>'};
+const ico=k=>`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||ICO.check}</svg>`;
+const GROUPS=[
+ ['المشروع',[['project','بيانات المشروع','المساحة والأدوار والمستوى','🏗']]],
+ ['الأرض والربح والبيع',[['land','الأرض والربح والبيع','سعر الأرض والتكلفة والربح وسعر البيع','💰']]],
+ ['تكلفة المبنى',[['cost','تكلفة المبنى','عظم وتشطيب، للمتر والإجمالي بنطاق','📊']]],
+ ['تقسيم الأدوار',[['floors','تقسيم الأدوار','الأدوار والوحدات ومساحة كل دور','🏢']]],
+ ['الجدول والواجهة والتقرير',[['schedule','الجدول الزمني والفلوس','المدة وتوزيع المصروفات شهر بشهر','📅'],
+  ['facade','واجهة المبنى','رسم الواجهة والمخطط بجوار الجار','🖼'],['report','التقرير','تقرير للعميل وتصدير Excel','📄']]],
+ ['الخامات',[['mats','إجمالي الخامات','أسمنت ورمل وزلط وحديد وطوب وتشطيبات','📦'],['equip','المعدات','المعدات المطلوبة وتكلفتها','🚜']]],
+ ['إنشائي',[['struct','العناصر الإنشائية','أعمدة وكمرات وبلاطات وحجم الخرسانة','🧱'],['slabs','الأسقف','مقارنة أنظمة البلاطات وسمكها','▤'],
+  ['towers','الأبراج 10-20 دور','تعديلات المباني العالية','🌇'],['rebar','تقريد الحديد والوصلات','الأقطار والأطوال والوصلات والهالك','🔩']]],
+ ['الأساسات والحفر',[['excav','الحفر والإحلال','الحفر والردم والإحلال','⛏'],['found','الأساسات','وزن المبنى ونوع الأساس والخوازيق','🧮']]],
+ ['العزل والتشطيبات',[['roof','عزل الأسطح','مائي وحراري بأسعار السوق','🛡'],['masonry','المباني والتشطيبات','الطوب والمساحات والتشطيب','🎨']]],
+ ['التنفيذ والجودة',[['duration','مدة التنفيذ','المدة الإجمالية والمراحل','⏱'],['formwork','فك الشدات','مواعيد فك الشدات','🪵'],
+  ['mixing','الخلط والجودة','الخلطة والاختبارات','🧪'],['check','فحص المدخلات','النواقص والتنبيهات','✅']]],
+ ['مراجع',[['sources','مصادر الأسعار','الأسعار وتاريخها والروابط','📚']]]
+];
+const ORDER=GROUPS.flatMap(g=>g[1].map(x=>x[0]));
+const TITLE={};GROUPS.forEach(g=>g[1].forEach(x=>TITLE[x[0]]=x[1]));
+const REG={
+ project:{s:E=>`${E.n} أدوار · ${fmt(E.built)} م² مبني`,f:()=>modProject()},
+ land:{s:E=>`إجمالي ${mil(E.invest)} · بيع ${fmt(E.priceM)} ج/م²`,f:()=>modLand()},
+ cost:{s:E=>`${mil(E.mid)} · ${fmt(E.perM)} ج/م²`,f:()=>modCost()},
+ floors:{s:E=>`${E.n} أدوار · ${E.units} وحدة · ${fmt(E.sellable)} م² بيع`,f:()=>modFloors()},
+ schedule:{s:E=>`${fmt2(E.months)} شهر · تمويل ${mil(E.peak)}`,f:()=>modSchedule()},
+ facade:{s:E=>`${E.n} دور · عرض ${fmt(mason().w)} م`,f:()=>modFacade()},
+ report:{s:()=>'تقرير كامل + Excel',f:()=>modReport()},
+ mats:{s:E=>`${fmt(E.Q.bags)} شيكارة · ${fmt2(E.Q.steel)} طن حديد`,f:()=>modMats()},
+ equip:{s:E=>`${mil(equipTotal())} ج`,f:()=>modEquip()},
+ struct:{s:E=>`${fmt(E.concVol)} م³ خرسانة · ${fmt2(E.steelT)} طن`,f:()=>modStruct()},
+ slabs:{s:E=>`${slab().rows.length} أنظمة مقارنة`,f:()=>modSlabs()},
+ towers:{s:E=>E.n>10?'المبنى داخل النطاق':'تحت 10 أدوار',f:()=>modTowers()},
+ rebar:{s:E=>`${fmt2(E.rebarTot/1000)} طن بعد الهالك`,f:()=>modRebar()},
+ excav:{s:E=>`${fmt(E.area*1.5)} م³ حفر`,f:()=>modExcav()},
+ found:{s:E=>{const F=found();return `${F.type} · ${fmt(F.W)} طن`},f:()=>modFound()},
+ roof:{s:E=>`${fmt(E.roofA)} م² سطح`,f:()=>modRoof()},
+ masonry:{s:E=>`${fmt(mason().total)} طوبة`,f:()=>modMasonry()},
+ duration:{s:E=>`${fmt2(E.months)} شهر`,f:()=>modDuration()},
+ formwork:{s:()=>'مواعيد الفك والشدات',f:()=>modFormwork()},
+ mixing:{s:()=>'الخلطة والاختبارات',f:()=>modMixing()},
+ check:{s:()=>'فحص شامل',f:()=>modCheck()},
+ sources:{s:()=>'الأسعار وتاريخها',f:()=>modSources()}
+};
+let lastRoute=null;
+function route(){const h=(location.hash||'#/').replace(/^#\/?/,'');const m=h.match(/^m\/([a-z]+)/);return m&&REG[m[1]]?{mod:m[1]}:{mod:null}}
+function go(h){if(location.hash===h)render();else location.hash=h}
+function topbar(mod,E){
+ const t=mod?TITLE[mod]:APP;
+ const s=mod?(REG[mod].s(E)||''):'حصر وتكلفة وبيع';
+ return `<header class="top"><div class="in">
+ ${mod?`<button class="bk" onclick="go('#/')" aria-label="رجوع">→</button>`:'<div class="logo">م</div>'}
+ <div class="brand"><b>${esc(t)}</b><span>${esc(s)}</span></div><div class="sp"></div>
+ <div class="tkpi"><i>إجمالي التكلفة</i><b>${mil(E.invest)}</b></div></div></header>`;
+}
+function home(E){
+ const F=found();
+ const k=(l,v,s,cl)=>`<div class="kpi ${cl||''}"><i>${l}</i><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
+ let h=`<main>
+ <div class="card" style="padding:12px">
+  <div class="grid">
+   ${k('إجمالي تكلفة المشروع',mil(E.invest)+' ج',`مبني ${mil(E.mid)} + أرض ومصاريف ${mil(E.land+E.other)}`,'g')}
+   ${k('تكلفة المبنى',mil(E.mid)+' ج',`من ${mil(E.tot[0])} إلى ${mil(E.tot[1])}`)}
+   ${k('المساحة المبنية',fmt(E.built)+' م²',`${E.n} أدوار × ${fmt(E.area)} م²`)}
+   ${k('حديد التسليح',fmt2(E.steelT)+' طن',`خرسانة ${fmt(E.concVol)} م³`)}
+  </div>
+  <div class="note" style="margin-top:8px"><b>سعر البيع المطلوب:</b> <bdi>${fmt(E.priceM)} ج/م²</bdi> · <bdi>${fmt(E.priceU)} ج/وحدة</bdi> · بربح ${fmt(E.profitPct)}%</div>
+  <div class="note" style="margin-top:2px"><b>الأساس المقترح:</b> ${esc(F.type)} · <b>وزن المبنى:</b> <bdi>${fmt(F.W)} طن</bdi>${S.equipOn?' · <b>معدات:</b> <bdi>'+fmt(E.eq)+' ج</bdi>':''}</div>
+  <div class="note" style="margin-top:4px"><b>الهيكل في السعر ده شامل:</b> حفر وأساسات وهيكل خرساني وطوب، بخامات ومصنعية وشدات، ومعامل المنطقة. <b>مش شامل:</b> الأرض، التصاريح، تقرير التربة والتصميم، خزان المياه، المطابخ والأجهزة، فوائد التمويل والتسويق، والخوازيق أو Post-Tension إلا لو كتبت لهم رقم.</div>
+ </div>`;
+ GROUPS.forEach(g=>{
+  h+=`<h2 class="sec">${esc(g[0])}</h2><div class="mgrid">`;
+  g[1].forEach(it=>{
+   let s='';try{s=REG[it[0]].s(E)||''}catch(e){s=''}
+   h+=`<button class="mcard" onclick="go('#/m/${it[0]}')"><span class="ic">${ico(it[0])}</span><b>${esc(it[1])}</b><span>${esc(s||it[2])}</span></button>`;
+  });
+  h+='</div>';
+ });
+ h+=`<div class="foot">${APP} ${VER} · أسعار السوق بتاريخ ${SRC_DATE} · كل الأرقام قابلة للتعديل من الشاشات</div></main>`;
+ return h;
+}
+function modnav(id){
+ const i=ORDER.indexOf(id);
+ const p=i>0?ORDER[i-1]:null,n=i<ORDER.length-1?ORDER[i+1]:null;
+ return `<div class="mnav noprint">
+  <button class="s" onclick="go('#/')">⌂ الرئيسية</button>
+  ${p?`<button class="s" onclick="go('#/m/${p}')">→ ${esc(TITLE[p])}</button>`:''}
+  ${n?`<button class="s" onclick="go('#/m/${n}')">${esc(TITLE[n])} ←</button>`:''}
+ </div>`;
+}
+function render(){
+ const E=calc(), r=route();
+ const app=document.getElementById('app');
+ if(r.mod){
+  const f=REG[r.mod].f;
+  app.innerHTML=topbar(r.mod,E)+`<main>${f()}</main>`+modnav(r.mod);
+ }else{
+  app.innerHTML=topbar(null,E)+home(E);
+ }
+ if(lastRoute!==(r.mod||'home')){window.scrollTo(0,0);lastRoute=r.mod||'home'}
+ save();
+}
+function doPrint(){document.body.classList.add('printing');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('printing'),800)},80)}
+function resetAll(){
+ if(!confirm('ترجع كل البيانات للقيم الافتراضية؟ اللي كتبته هيتمسح.'))return;
+ S=defState();ensureFloors();save();render();toast('رجعنا للقيم الافتراضية');
+}
+window.addEventListener('hashchange',render);
+document.addEventListener('DOMContentLoaded',()=>{load();ensureFloors();render()});
+
+</script>
+</body>
+</html>
